@@ -9,6 +9,8 @@ It runs entirely on a local open-source model (Qwen3-8B served with vLLM) and is
 
 ## Results
 
+![Top-1 accuracy by root-cause type for the three methods](figures/accuracy_by_type.png)
+
 120 held-out cases (20 per root-cause type), generated only after the prompt, tools, difficulty and baseline were frozen. Each method was run once.
 
 | Method | Top-1 accuracy | Top-3 | Equipment-level | chamber | recipe | maintenance | product×equipment | sensor trap | unexplained |
@@ -34,19 +36,21 @@ Run logs: `results/qwen3_8b/test/`. Readable traces of 20 random and 20 failed r
 
 ## How it works
 
-```text
-One case = one SQLite DB (a toy fab line, 8 weeks) + an investigation request + a planted answer (not in the DB)
+One case is one SQLite DB (a toy fab line, 8 weeks of data), an investigation request, and a planted answer that is not in the DB.
 
-Request: "Today is 2026-04-27. Check whether yield of wafers tested in the last 14 days dropped
-          compared to before, and if so, investigate the cause and report."
-  → the agent calls tools (up to 12 calls); each successful result gets an evidence ID [E1], [E2], ...
-  → final answer (JSON): did yield drop, 1-3 ranked root-cause candidates (type, target ID, evidence IDs, explanation), report
-  → scoring: is the top candidate the planted cause?
-  → evidence check: do the cited IDs, the named target and the quoted numbers actually appear in the tool results?
+```mermaid
+flowchart LR
+  R["Request<br/>did yield drop in the last 14 days?<br/>if so, why?"] --> A["LLM agent<br/>Qwen3-8B"]
+  A -- "tool call" --> T["7 tools over the case DB<br/>yield_trend, commonality, change_impact,<br/>list_events, sensor_scan, sensor_trend, run_sql"]
+  T -- "result with evidence ID<br/>[E1], [E2], ..." --> A
+  A -- "at most 12 calls" --> J["Answer (JSON)<br/>1-3 ranked causes,<br/>each citing evidence IDs"]
+  J --> S["Scoring against the planted cause<br/>+ check that citations are real"]
 ```
 
 ### Synthetic fab
 A heavily scaled-down line (`src/fabagent/world.py`): 8 process steps × 3 tools × 2 chambers, 3 products, 448 lots / 2,688 wafers over 8 weeks, 13 tables (process history, sensor summaries, maintenance, recipes, alarms, yield). Each case DB is ~7 MB, so only the case list (`cases/*.json`: seed, request, answer, DB hash) is committed; the DBs are regenerated deterministically from the seeds.
+
+![One synthetic case: yield and sensor of a drifting chamber against its neighbours](figures/example_case.png)
 
 ### Six root-cause types
 
