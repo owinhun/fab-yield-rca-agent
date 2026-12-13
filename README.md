@@ -107,6 +107,29 @@ Design choice: **the tools do the statistics; the LLM decides what to look at an
 - **The setting favours the rules.** Every test case belongs to one of the six types the baseline was written for. The usual argument for an LLM agent (handling unseen cause types or free-form questions) was not measured.
 - **Single model, single run** per method; runs vary by one or two cases even with greedy decoding.
 
+## Failure analysis
+
+All 30 test cases where the agent's top answer was wrong, grouped by what went wrong:
+
+| Type | Count | What happens |
+|---|---|---|
+| Right place, wrong level | 15 | Names the right equipment but not the actual cause: chamber drift reported as the whole tool (9), a maintenance event reported as the equipment (4), a product-on-equipment problem reported as a single chamber (2) |
+| Names a cause when none can be determined | 10 | "Unexplained" cases where the right answer is "cannot be determined"; the agent picks the most suspicious-looking equipment anyway |
+| Stops too early | 3 | After the overview and the equipment and chamber breakdowns show no signal, it answers "unknown" without checking recipe or maintenance events |
+| Checks the wrong item | 2 | For example, inspects the recipe change of another product and then blames an equipment |
+
+**The agent usually found the answer but did not choose it.** In all 15 "right place, wrong level" failures, the correct target appeared in tool results the agent had already seen. In some cases its own explanation says that the maintenance event "caused a clear drop", yet the answer it gives is the equipment.
+
+**The tool budget turns doubt into a wrong answer.** In the 20 unexplained cases, when the agent stopped on its own it was right 10 times out of 12. All 8 runs that hit the 12-call budget and were forced to answer named a specific cause.
+
+## Lessons learned
+- **Tools matter more than prompting for this kind of task.** The same 8B model went from 35.8% to 75.0% once it could query the data itself instead of reading pre-computed summaries.
+- **Retrieval is not the bottleneck; synthesis is.** The failures are mostly not about missing data but about turning the evidence the agent already has into the right conclusion at the right level of detail.
+- **"I don't know" must be a real option.** A forced answer at the end of the budget should default to "cannot be determined" unless the evidence clears a bar; as built, running out of steps reads to the model as "pick something".
+- **A simple baseline is what makes the number readable.** 75% looks good on its own; next to 94% from a few rules written by the person who built the data, it shows the task is easier than it sounds and where an LLM agent does and does not add value.
+- **Synthetic data gives exact answers but limits the claims.** Planted causes made scoring exact and the shortcut audit possible, but they also mean the result says nothing about real fab data.
+- **Tuning on one set costs a few points on the next.** Accuracy went from 80.8 on the set the prompt was tuned on to 76.7 and 75.0 on sets it was not.
+
 
 ## Reproduce
 
