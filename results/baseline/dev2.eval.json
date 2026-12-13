@@ -1,0 +1,147 @@
+{
+  "overall": {
+    "n": 120,
+    "top1": 0.9666666666666667,
+    "top1_ci95": [
+      0.9333333333333333,
+      0.9916666666666667
+    ],
+    "top3": 0.975,
+    "top3_ci95": [
+      0.9416666666666667,
+      1.0
+    ],
+    "top1_equip": 0.9833333333333333,
+    "top1_equip_ci95": [
+      0.9583333333333334,
+      1.0
+    ],
+    "top1_product": 0.95,
+    "top1_hits": 116,
+    "false_attribution": [
+      1,
+      20
+    ]
+  },
+  "by_kind": {
+    "chamber_drift": {
+      "n": 20,
+      "top1": 1.0,
+      "top1_ci95": [
+        1.0,
+        1.0
+      ],
+      "top3": 1.0,
+      "top3_ci95": [
+        1.0,
+        1.0
+      ],
+      "top1_equip": 1.0,
+      "top1_equip_ci95": [
+        1.0,
+        1.0
+      ],
+      "top1_hits": 20
+    },
+    "recipe_change": {
+      "n": 20,
+      "top1": 1.0,
+      "top1_ci95": [
+        1.0,
+        1.0
+      ],
+      "top3": 1.0,
+      "top3_ci95": [
+        1.0,
+        1.0
+      ],
+      "top1_equip": 1.0,
+      "top1_equip_ci95": [
+        1.0,
+        1.0
+      ],
+      "top1_hits": 20
+    },
+    "maintenance_offset": {
+      "n": 20,
+      "top1": 0.9,
+      "top1_ci95": [
+        0.75,
+        1.0
+      ],
+      "top3": 0.9,
+      "top3_ci95": [
+        0.75,
+        1.0
+      ],
+      "top1_equip": 0.95,
+      "top1_equip_ci95": [
+        0.85,
+        1.0
+      ],
+      "top1_hits": 18
+    },
+    "product_equipment": {
+      "n": 20,
+      "top1": 0.95,
+      "top1_ci95": [
+        0.85,
+        1.0
+      ],
+      "top3": 1.0,
+      "top3_ci95": [
+        1.0,
+        1.0
+      ],
+      "top1_equip": 1.0,
+      "top1_equip_ci95": [
+        1.0,
+        1.0
+      ],
+      "top1_product": 0.95,
+      "top1_hits": 19
+    },
+    "sensor_only": {
+      "n": 20,
+      "top1": 1.0,
+      "top1_ci95": [
+        1.0,
+        1.0
+      ],
+      "top3": 1.0,
+      "top3_ci95": [
+        1.0,
+        1.0
+      ],
+      "top1_equip": 1.0,
+      "top1_equip_ci95": [
+        1.0,
+        1.0
+      ],
+      "top1_hits": 20
+    },
+    "unexplained": {
+      "n": 20,
+      "top1": 0.95,
+      "top1_ci95": [
+        0.85,
+        1.0
+      ],
+      "top3": 0.95,
+      "top3_ci95": [
+        0.85,
+        1.0
+      ],
+      "top1_equip": 0.95,
+      "top1_equip_ci95": [
+        0.85,
+        1.0
+      ],
+      "top1_hits": 19,
+      "false_attribution": [
+        1,
+        20
+      ]
+    }
+  }
+}

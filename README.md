@@ -1,1 +1,158 @@
-# fab-yield-rca-agent
+# Fab Yield RCA Agent
+
+**English** | [한국어](README.ko.md)
+
+An LLM agent that investigates **why wafer yield dropped** in a semiconductor fab, by calling analysis tools over the fab's database and reporting a root cause with cited evidence.
+It runs entirely on a local open-source model (Qwen3-8B served with vLLM) and is evaluated on **synthetic fab data with planted root causes**, so every answer can be scored automatically.
+
+> **Scope.** This is a personal portfolio project, not a production tool. The data is synthetic and much cleaner than a real fab's. The numbers below show what the agent does *in this controlled setting*; they do not transfer to real fab data (see [Limitations](#limitations)).
+
+## Results
+
+120 held-out cases (20 per root-cause type), generated only after the prompt, tools, difficulty and baseline were frozen. Each method was run once.
+
+| Method | Top-1 accuracy | Top-3 | Equipment-level | chamber | recipe | maintenance | product×equipment | sensor trap | unexplained |
+|---|---|---|---|---|---|---|---|---|---|
+| 1. Rule-based baseline (commonality analysis) | **94.2** (113/120) | 95.0 | 95.0 | 100 | 100 | 95 | 80 | 100 | 90 |
+| 2. LLM, no tools (given 5 pre-computed summaries) | **35.8** (43/120) | 53.3 | 60.0 | 55 | 20 | 0 | 30 | 100 | 10 |
+| 3. LLM agent (guided procedure + 7 tools) | **75.0** (90/120) | 79.2 | 87.5 | 55 | 90 | 75 | 80 | 100 | 50 |
+
+- **Tool use took the same 8B model from 35.8% to 75.0%** on unseen cases.
+- **Answers stayed grounded.** The agent answered all 120 cases, and every evidence ID it cited pointed to a real tool result (100%). The target it named appeared in the cited results 97.7% of the time.
+- **Where it fails.** In half of the "unexplained" cases (10/20) it still named a specific cause when the correct answer was "cannot be determined". In chamber-drift cases it always found the right tool (100% equipment-level) but named the exact chamber only 55% of the time. 29/120 runs hit the 12-call tool budget and were forced to answer.
+- **The rule-based baseline is an upper reference, not a competitor.** It was written by the same person who designed the case generator, so it encodes exactly the six cause types that exist in the data. The agent is not told how the cases are generated.
+
+Accuracy across the three case sets used during development (the drop from `dev` to `test` is the cost of tuning prompts on `dev`):
+
+| Method | dev (tuned on) | dev2 (check only) | test (final) |
+|---|---|---|---|
+| Rule-based baseline | 97.5 | 96.7 | 94.2 |
+| LLM, no tools | 42.5 | 38.3 | 35.8 |
+| LLM agent | 80.8 | 76.7 | 75.0 |
+
+Run logs: `results/qwen3_8b/test/`. Readable traces of 20 random and 20 failed runs: [`reports/trace_qwen3_8b_test_agent.md`](reports/trace_qwen3_8b_test_agent.md), [`reports/trace_qwen3_8b_test_agent_wrong.md`](reports/trace_qwen3_8b_test_agent_wrong.md).
+
+## How it works
+
+```text
+One case = one SQLite DB (a toy fab line, 8 weeks) + an investigation request + a planted answer (not in the DB)
+
+Request: "Today is 2026-04-27. Check whether yield of wafers tested in the last 14 days dropped
+          compared to before, and if so, investigate the cause and report."
+  → the agent calls tools (up to 12 calls); each successful result gets an evidence ID [E1], [E2], ...
+  → final answer (JSON): did yield drop, 1-3 ranked root-cause candidates (type, target ID, evidence IDs, explanation), report
+  → scoring: is the top candidate the planted cause?
+  → evidence check: do the cited IDs, the named target and the quoted numbers actually appear in the tool results?
+```
+
+### Synthetic fab
+A heavily scaled-down line (`src/fabagent/world.py`): 8 process steps × 3 tools × 2 chambers, 3 products, 448 lots / 2,688 wafers over 8 weeks, 13 tables (process history, sensor summaries, maintenance, recipes, alarms, yield). Each case DB is ~7 MB, so only the case list (`cases/*.json`: seed, request, answer, DB hash) is committed; the DBs are regenerated deterministically from the seeds.
+
+### Six root-cause types
+
+| Type | What is planted | Correct answer |
+|---|---|---|
+| `chamber_drift` | One chamber's sensors drift over 4-8 days; wafers through it lose 4-10 %p yield | that chamber |
+| `recipe_change` | A new recipe version for one product at one step; that product loses 2-6 %p | that recipe version |
+| `maintenance_offset` | After one scheduled maintenance, a tool's sensors step-shift and its wafers lose 2-6 %p | that maintenance event |
+| `product_equipment` | One product loses 4-10 %p only when it runs on one specific tool (no sensor trace) | that tool |
+| `sensor_only` (trap) | A chamber's sensor drifts, but yield is unaffected | `none` (no yield drop) |
+| `unexplained` (trap) | 35-60% of lots lose 3-7 %p, unrelated to anything recorded | `unknown` (cannot be determined) |
+
+Every case also contains distractors: unrelated sensor drifts, routine maintenance on every tool (including the culprit), unrelated recipe changes around the onset, line affinity (a lot tends to stay on the same-numbered tools, so neighbours of the culprit also look bad), and routine alarms.
+
+### Guarding against shortcuts
+Synthetic data can leak the answer through generator quirks. An early version did: a rule that only looked at the maintenance *schedule* (no yield data) found the culprit in 18 of 20 maintenance cases. The generator was rewritten so that the cause is always drawn from ordinary events, and [`scripts/audit_shortcuts.py`](scripts/audit_shortcuts.py) runs six yield-blind rules plus a count-based type guesser on every case set; it fails if any of them works. It reports no shortcut on the final test set.
+
+### Three methods, same answer format and scoring
+
+| # | Method | What it sees |
+|---|---|---|
+| 1 | Rule-based baseline (`baseline.py`) | Commonality analysis with before/after comparison, per product; checks whether a maintenance event matches the change point |
+| 2 | LLM, no tools | Five fixed tool outputs in one prompt (overall trend, equipment/chamber commonality, recent maintenance, recent recipe changes); answers once |
+| 3 | LLM agent (`agent.py`) | Chooses among 7 tools, up to 12 calls |
+
+Methods 2 and 3 share the system prompt's data description and answer format. Method 3 also gets more information (per-product comparisons, sensors) and a step-by-step investigation procedure, so the gap between rows 2 and 3 combines tool use, extra information and procedural guidance.
+
+### Tools (`src/fabagent/tools.py`)
+
+| Tool | Purpose |
+|---|---|
+| `yield_trend` | Yield over time, overall or for one tool/chamber/recipe against a same-step control group, with the sharpest change point |
+| `commonality` | For each tool (or chamber): yield gap of wafers that went through it vs. the rest, and how much the gap widened |
+| `change_impact` | Before/after comparison for one maintenance event or recipe version, against a control group |
+| `list_events` | Recent maintenance, recipe changes, alarms |
+| `sensor_scan` | Sensors that moved most from their usual range |
+| `sensor_trend` | Daily mean of one sensor |
+| `run_sql` | One read-only `SELECT` (max 30 rows) |
+
+Design choice: **the tools do the statistics; the LLM decides what to look at and synthesizes.** The tools use the same functions and thresholds as the baseline (a test enforces this), so differences between the agent and the baseline come from investigation order and synthesis, not from arithmetic. The tools also state verdicts in words ("Verdict: clear drop") because the 8B model often misread t-statistics against thresholds.
+
+### Scoring
+- **Top-1 accuracy (main metric):** the first candidate's type and target ID both match the planted cause (`none` / `unknown` match on type).
+- **Top-3, equipment-level, product condition** as secondary metrics. 95% CIs are case-level bootstrap (±5-9 points at n=120).
+- **Evidence check** (`evidence.py`), independent of correctness: cited evidence IDs exist; the named target appears in the cited results; decimal numbers and percentages in the explanation appear (allowing rounding) in the cited results. It checks presence only, not whether the reasoning is correct.
+
+## How it was developed
+1. Built the generator, tools, baseline, agent loop, scoring and tests without a GPU, and checked the full pipeline with a fake LLM server that answers in six styles (correct, messy tool calls, endless tool calls, talking without acting, never producing valid JSON, hallucinated IDs). Each style has a known expected score.
+2. Ran an independent review for "defects that would make the results table wrong" and fixed 12 issues (including the shortcut above).
+3. Improved the prompt and tool outputs only on the `dev` cases (seeds 1000+). The first prompt solved 1 of 12 cases: the model copied the example ID from the answer-format spec as its answer. What helped most: placeholders instead of example IDs, tools stating verdicts in words, the decision procedure written as ordered steps, and tool outputs suggesting the next check when only one product dropped (about 81% on `dev`).
+
+4. Checked on unseen `dev2` cases (seeds 3000+) without changing anything, froze everything, then generated the `test` cases (seeds 5000+) and ran each method once.
+
+## Limitations
+- **Synthetic and clean.** Real fab data has missing values, overlapping causes, many more cause types and far more noise. On real-world root-cause benchmarks in other domains, even frontier models score far lower (e.g. [OpenRCA](https://microsoft.github.io/OpenRCA), ICLR 2025: about 11% for the best model on real software-failure telemetry), so 75% here reflects an easier task, not a strong agent.
+- **No generalization claim.** All three case sets come from the same generator. The tools are built for this schema; another fab or process would need new tools.
+- **The agent follows a given procedure.** The prompt tells it the investigation steps (close to the baseline's logic written in prose). This measures "can an 8B model carry out a procedure with tools and synthesize the results", not "can it discover an investigation strategy". With little guidance, it solved 3 of 12.
+- **The setting favours the rules.** Every test case belongs to one of the six types the baseline was written for. The usual argument for an LLM agent (handling unseen cause types or free-form questions) was not measured.
+- **Single model, single run** per method; runs vary by one or two cases even with greedy decoding.
+
+
+## Reproduce
+
+Requirements: Python 3.10+. A GPU (~28 GB) is needed only to serve the LLM; case generation, the baseline, scoring and all tests run on CPU.
+
+```bash
+pip install -e ".[dev,demo]"           # add ".[serve]" for vLLM 0.8.5
+
+pytest -q                               # ~30 s
+bash scripts/smoke_test.sh              # full pipeline against a fake LLM server, ~2 min (SKIP_OFFLINE=1 without vLLM)
+
+python scripts/make_cases.py --split test --restore # rebuild the 120 case DBs into data/cases/ and verify their hashes
+python scripts/audit_shortcuts.py --split test
+python scripts/run_baseline.py --split test
+
+GPUS=0 bash scripts/serve_vllm.sh qwen3_8b          # vLLM server with tool calling (port 8473)
+python scripts/run_llm.py --mode agent    --split test
+python scripts/run_llm.py --mode no_tools --split test
+python scripts/evaluate.py results/qwen3_8b/test/agent.jsonl --split test
+python scripts/make_table.py --split test
+
+python scripts/demo_app.py --replay results/qwen3_8b/test   # demo UI (Korean) replaying saved runs, no GPU
+```
+
+Machine-specific settings (virtualenv, model cache, case DB location) go in `configs/local.env` and `configs/paths.local.yaml`, which are git-ignored; see `configs/local.env.example`.
+
+## Repository layout
+
+```text
+configs/            model server settings, case DB location
+cases/              case lists for dev / dev2 / test (seed, request, answer, DB hash)
+src/fabagent/
+  world.py          toy fab: products, steps, tools, sensors
+  generate.py       case generator and difficulty parameters
+  analysis.py       statistics shared by the baseline and the tools
+  baseline.py       rule-based baseline
+  tools.py          the 7 agent tools
+  prompts.py        system prompts
+  agent.py          agent loop, no-tool runner, answer parsing
+  scoring.py        scoring
+  evidence.py       evidence check
+scripts/            case generation, shortcut audit, runs, evaluation, tables, traces, demo, smoke test
+tests/              CPU-only tests (70)
+results/            run logs and scores (baseline, dev, dev2, test)
+reports/            readable agent traces from the test run
+```
+
+## License
+MIT

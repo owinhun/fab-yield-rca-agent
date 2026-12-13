@@ -1,0 +1,3311 @@
+{
+ "split": "test",
+ "params": {
+  "onset_day": [
+   36.0,
+   45.0
+  ],
+  "drift_ramp_days": [
+   4.0,
+   8.0
+  ],
+  "drift_sigma": [
+   4.0,
+   7.0
+  ],
+  "drift_penalty": [
+   4.0,
+   10.0
+  ],
+  "step_penalty": [
+   2.0,
+   6.0
+  ],
+  "combo_penalty": [
+   4.0,
+   10.0
+  ],
+  "offset_sigma": [
+   3.0,
+   6.0
+  ],
+  "unexplained_onset_day": [
+   34.0,
+   42.0
+  ],
+  "unexplained_fraction": [
+   0.35,
+   0.6
+  ],
+  "unexplained_penalty": [
+   3.0,
+   7.0
+  ],
+  "lot_sigma": 2.0,
+  "wafer_sigma": 2.0,
+  "tool_yield_sigma": 0.3,
+  "benign_drift_prob": 0.4,
+  "benign_offset_prob": 0.045,
+  "line_affinity": 0.75,
+  "product_line_bonus": 1.0,
+  "maint_interval_days": [
+   8.0,
+   40.0
+  ],
+  "maint_clear_days": 5.0,
+  "min_affected_wafers": 30,
+  "max_slice_t": -4.0,
+  "min_affected_lots": 15,
+  "drop_t_real": -3.0,
+  "drop_t_none": -1.5
+ },
+ "cases": [
+  {
+   "case_id": "test-001",
+   "seed": 5000,
+   "kind": "chamber_drift",
+   "attempt": 0,
+   "request": "Today is 2026-04-27. Check whether the yield of wafers tested in the last 14 days (2026-04-13 to 2026-04-26) dropped compared with the earlier period. If it did, investigate the likely causes and report them.",
+   "window_start": "2026-04-13 00:00",
+   "window_end": "2026-04-27 00:00",
+   "truth": {
+    "kind": "chamber_drift",
+    "cause_type": "chamber",
+    "target_id": "EQ-EA-03-C1",
+    "equipment_id": "EQ-EA-03",
+    "product_id": null,
+    "onset_time": "2026-04-07 01:23",
+    "sensor": "gas_flow"
+   },
+   "stats": {
+    "affected_wafers_in_window": 92,
+    "mean_penalty": 5.79,
+    "slice_t": -9.7,
+    "drop_t": -3.8,
+    "affected_lots_in_window": 0,
+    "n_wafers": 2688
+   },
+   "db_hash": "1aad1fbd4c34d2b6"
+  },
+  {
+   "case_id": "test-002",
+   "seed": 5001,
+   "kind": "recipe_change",
+   "attempt": 0,
+   "request": "Today is 2026-04-27. Check whether the yield of wafers tested in the last 14 days (2026-04-13 to 2026-04-26) dropped compared with the earlier period. If it did, investigate the likely causes and report them.",
+   "window_start": "2026-04-13 00:00",
+   "window_end": "2026-04-27 00:00",
+   "truth": {
+    "kind": "recipe_change",
+    "cause_type": "recipe",
+    "target_id": "RCP-CM-P1-v2",
+    "equipment_id": null,
+    "product_id": "P1",
+    "onset_time": "2026-04-10 15:26",
+    "distractor_drift": "EQ-LB-03-C2"
+   },
+   "stats": {
+    "affected_wafers_in_window": 270,
+    "mean_penalty": 4.27,
+    "slice_t": -7.4,
+    "drop_t": -4.4,
+    "affected_lots_in_window": 0,
+    "n_wafers": 2688
+   },
+   "db_hash": "93b2ab91f88e7dc6"
+  },
+  {
+   "case_id": "test-003",
+   "seed": 5002,
+   "kind": "maintenance_offset",
+   "attempt": 0,
+   "request": "Today is 2026-04-27. Check whether the yield of wafers tested in the last 14 days (2026-04-13 to 2026-04-26) dropped compared with the earlier period. If it did, investigate the likely causes and report them.",
+   "window_start": "2026-04-13 00:00",
+   "window_end": "2026-04-27 00:00",
+   "truth": {
+    "kind": "maintenance_offset",
+    "cause_type": "maintenance",
+    "target_id": "MT-0038",
+    "equipment_id": "EQ-PV-03",
+    "product_id": null,
+    "onset_time": "2026-04-09 23:56",
+    "sensor": "dc_power"
+   },
+   "stats": {
+    "affected_wafers_in_window": 162,
+    "mean_penalty": 5.09,
+    "slice_t": -10.7,
+    "drop_t": -5.0,
+    "affected_lots_in_window": 0,
+    "n_wafers": 2688
+   },
+   "db_hash": "541f39e7f15c4a01"
+  },
+  {
+   "case_id": "test-004",
+   "seed": 5003,
+   "kind": "product_equipment",
+   "attempt": 7,
+   "request": "Today is 2026-04-27. Check whether the yield of wafers tested in the last 14 days (2026-04-13 to 2026-04-26) dropped compared with the earlier period. If it did, investigate the likely causes and report them.",
+   "window_start": "2026-04-13 00:00",
+   "window_end": "2026-04-27 00:00",
+   "truth": {
+    "kind": "product_equipment",
+    "cause_type": "equipment",
+    "target_id": "EQ-EA-03",
+    "equipment_id": "EQ-EA-03",
+    "product_id": "P2",
+    "onset_time": "2026-04-12 22:48"
+   },
+   "stats": {
+    "affected_wafers_in_window": 98,
+    "mean_penalty": 4.2,
+    "slice_t": -8.4,
+    "drop_t": -3.9,
+    "affected_lots_in_window": 0,
+    "n_wafers": 2688
+   },
+   "db_hash": "9164e466cc042337"
+  },
+  {
+   "case_id": "test-005",
+   "seed": 5004,
+   "kind": "sensor_only",
+   "attempt": 0,
+   "request": "Today is 2026-04-27. Check whether the yield of wafers tested in the last 14 days (2026-04-13 to 2026-04-26) dropped compared with the earlier period. If it did, investigate the likely causes and report them.",
+   "window_start": "2026-04-13 00:00",
+   "window_end": "2026-04-27 00:00",
+   "truth": {
+    "kind": "sensor_only",
+    "cause_type": "none",
+    "target_id": null,
+    "equipment_id": null,
+    "product_id": null,
+    "onset_time": "2026-04-12 15:52",
+    "trap_chamber": "EQ-LB-02-C2",
+    "sensor": "dose"
+   },
+   "stats": {
+    "affected_wafers_in_window": 0,
+    "mean_penalty": 0.0,
+    "slice_t": null,
+    "drop_t": -0.7,
+    "affected_lots_in_window": 0,
+    "n_wafers": 2688
+   },
+   "db_hash": "6a85e2f03cde2472"
+  },
+  {
+   "case_id": "test-006",
+   "seed": 5005,
+   "kind": "unexplained",
+   "attempt": 0,
+   "request": "Today is 2026-04-27. Check whether the yield of wafers tested in the last 14 days (2026-04-13 to 2026-04-26) dropped compared with the earlier period. If it did, investigate the likely causes and report them.",
+   "window_start": "2026-04-13 00:00",
+   "window_end": "2026-04-27 00:00",
+   "truth": {
+    "kind": "unexplained",
+    "cause_type": "unknown",
+    "target_id": null,
+    "equipment_id": null,
+    "product_id": null,
+    "onset_time": "2026-04-05 08:30",
+    "distractor_drift": "EQ-EB-02-C2"
+   },
+   "stats": {
+    "affected_wafers_in_window": 300,
+    "mean_penalty": 5.63,
+    "slice_t": -14.2,
+    "drop_t": -5.9,
+    "affected_lots_in_window": 50,
+    "n_wafers": 2688
+   },
+   "db_hash": "34d002b211e935da"
+  },
+  {
+   "case_id": "test-007",
+   "seed": 5006,
+   "kind": "chamber_drift",
+   "attempt": 2,
+   "request": "Today is 2026-04-27. Check whether the yield of wafers tested in the last 14 days (2026-04-13 to 2026-04-26) dropped compared with the earlier period. If it did, investigate the likely causes and report them.",
+   "window_start": "2026-04-13 00:00",
+   "window_end": "2026-04-27 00:00",
+   "truth": {
+    "kind": "chamber_drift",
+    "cause_type": "chamber",
+    "target_id": "EQ-CV-02-C2",
+    "equipment_id": "EQ-CV-02",
+    "product_id": null,
+    "onset_time": "2026-04-09 05:35",
+    "sensor": "temperature",
+    "distractor_drift": "EQ-EB-03-C1"
+   },
+   "stats": {
+    "affected_wafers_in_window": 124,
+    "mean_penalty": 4.65,
+    "slice_t": -10.1,
+    "drop_t": -3.5,
+    "affected_lots_in_window": 0,
+    "n_wafers": 2688
+   },
+   "db_hash": "e7881706bdd9dcc4"
+  },
+  {
+   "case_id": "test-008",
+   "seed": 5007,
+   "kind": "recipe_change",
+   "attempt": 0,
+   "request": "Today is 2026-04-27. Check whether the yield of wafers tested in the last 14 days (2026-04-13 to 2026-04-26) dropped compared with the earlier period. If it did, investigate the likely causes and report them.",
+   "window_start": "2026-04-13 00:00",
+   "window_end": "2026-04-27 00:00",
+   "truth": {
+    "kind": "recipe_change",
+    "cause_type": "recipe",
+    "target_id": "RCP-CM-P1-v2",
+    "equipment_id": null,
+    "product_id": "P1",
+    "onset_time": "2026-04-12 08:17"
+   },
+   "stats": {
+    "affected_wafers_in_window": 330,
+    "mean_penalty": 2.23,
+    "slice_t": -5.4,
+    "drop_t": -3.6,
+    "affected_lots_in_window": 0,
+    "n_wafers": 2688
+   },
+   "db_hash": "579b364acedee73a"
+  },
+  {
+   "case_id": "test-009",
+   "seed": 5008,
+   "kind": "maintenance_offset",
+   "attempt": 0,
+   "request": "Today is 2026-04-27. Check whether the yield of wafers tested in the last 14 days (2026-04-13 to 2026-04-26) dropped compared with the earlier period. If it did, investigate the likely causes and report them.",
+   "window_start": "2026-04-13 00:00",
+   "window_end": "2026-04-27 00:00",
+   "truth": {
+    "kind": "maintenance_offset",
+    "cause_type": "maintenance",
+    "target_id": "MT-0039",
+    "equipment_id": "EQ-CM-01",
+    "product_id": null,
+    "onset_time": "2026-04-13 03:12",
+    "sensor": "slurry_flow",
+    "distractor_drift": "EQ-CV-01-C1"
+   },
+   "stats": {
+    "affected_wafers_in_window": 216,
+    "mean_penalty": 6.04,
+    "slice_t": -12.3,
+    "drop_t": -5.7,
+    "affected_lots_in_window": 0,
+    "n_wafers": 2688
+   },
+   "db_hash": "a1409528d8351515"
+  },
+  {
+   "case_id": "test-010",
+   "seed": 5009,
+   "kind": "product_equipment",
+   "attempt": 0,
+   "request": "Today is 2026-04-27. Check whether the yield of wafers tested in the last 14 days (2026-04-13 to 2026-04-26) dropped compared with the earlier period. If it did, investigate the likely causes and report them.",
+   "window_start": "2026-04-13 00:00",
+   "window_end": "2026-04-27 00:00",
+   "truth": {
+    "kind": "product_equipment",
+    "cause_type": "equipment",
+    "target_id": "EQ-IM-02",
+    "equipment_id": "EQ-IM-02",
+    "product_id": "P2",
+    "onset_time": "2026-04-09 05:53"
+   },
+   "stats": {
+    "affected_wafers_in_window": 66,
+    "mean_penalty": 9.2,
+    "slice_t": -10.9,
+    "drop_t": -3.7,
+    "affected_lots_in_window": 0,
+    "n_wafers": 2688
+   },
+   "db_hash": "902469308c885276"
+  },
+  {
+   "case_id": "test-011",
+   "seed": 5010,
+   "kind": "sensor_only",
+   "attempt": 0,
+   "request": "Today is 2026-04-27. Check whether the yield of wafers tested in the last 14 days (2026-04-13 to 2026-04-26) dropped compared with the earlier period. If it did, investigate the likely causes and report them.",
+   "window_start": "2026-04-13 00:00",
+   "window_end": "2026-04-27 00:00",
+   "truth": {
+    "kind": "sensor_only",
+    "cause_type": "none",
+    "target_id": null,
+    "equipment_id": null,
+    "product_id": null,
+    "onset_time": "2026-04-14 03:03",
+    "trap_chamber": "EQ-CV-01-C2",
+    "sensor": "pressure"
+   },
+   "stats": {
+    "affected_wafers_in_window": 0,
+    "mean_penalty": 0.0,
+    "slice_t": null,
+    "drop_t": 0.9,
+    "affected_lots_in_window": 0,
+    "n_wafers": 2688
+   },
+   "db_hash": "aaf2f95e8a6b04d1"
+  },
+  {
+   "case_id": "test-012",
+   "seed": 5011,
+   "kind": "unexplained",
+   "attempt": 0,
+   "request": "Today is 2026-04-27. Check whether the yield of wafers tested in the last 14 days (2026-04-13 to 2026-04-26) dropped compared with the earlier period. If it did, investigate the likely causes and report them.",
+   "window_start": "2026-04-13 00:00",
+   "window_end": "2026-04-27 00:00",
+   "truth": {
+    "kind": "unexplained",
+    "cause_type": "unknown",
+    "target_id": null,
+    "equipment_id": null,
+    "product_id": null,
+    "onset_time": "2026-04-10 21:28"
+   },
+   "stats": {
+    "affected_wafers_in_window": 210,
+    "mean_penalty": 4.25,
+    "slice_t": -7.3,
+    "drop_t": -5.0,
+    "affected_lots_in_window": 35,
+    "n_wafers": 2688
+   },
+   "db_hash": "27e6a44d1d6d941f"
+  },
+  {
+   "case_id": "test-013",
+   "seed": 5012,
+   "kind": "chamber_drift",
+   "attempt": 1,
+   "request": "Today is 2026-04-27. Check whether the yield of wafers tested in the last 14 days (2026-04-13 to 2026-04-26) dropped compared with the earlier period. If it did, investigate the likely causes and report them.",
+   "window_start": "2026-04-13 00:00",
+   "window_end": "2026-04-27 00:00",
+   "truth": {
+    "kind": "chamber_drift",
+    "cause_type": "chamber",
+    "target_id": "EQ-PV-01-C2",
+    "equipment_id": "EQ-PV-01",
+    "product_id": null,
+    "onset_time": "2026-04-12 00:46",
+    "sensor": "dc_power"
+   },
+   "stats": {
+    "affected_wafers_in_window": 197,
+    "mean_penalty": 8.31,
+    "slice_t": -15.9,
+    "drop_t": -8.2,
+    "affected_lots_in_window": 0,
+    "n_wafers": 2688
+   },
+   "db_hash": "13e93bdd7c17a234"
+  },
+  {
+   "case_id": "test-014",
+   "seed": 5013,
+   "kind": "recipe_change",
+   "attempt": 0,
+   "request": "Today is 2026-04-27. Check whether the yield of wafers tested in the last 14 days (2026-04-13 to 2026-04-26) dropped compared with the earlier period. If it did, investigate the likely causes and report them.",
+   "window_start": "2026-04-13 00:00",
+   "window_end": "2026-04-27 00:00",
+   "truth": {
+    "kind": "recipe_change",
+    "cause_type": "recipe",
+    "target_id": "RCP-EB-P1-v2",
+    "equipment_id": null,
+    "product_id": "P1",
+    "onset_time": "2026-04-12 03:24"
+   },
+   "stats": {
+    "affected_wafers_in_window": 378,
+    "mean_penalty": 3.79,
+    "slice_t": -8.2,
+    "drop_t": -5.9,
+    "affected_lots_in_window": 0,
+    "n_wafers": 2688
+   },
+   "db_hash": "248aecb3f073e3bd"
+  },
+  {
+   "case_id": "test-015",
+   "seed": 5014,
+   "kind": "maintenance_offset",
+   "attempt": 0,
+   "request": "Today is 2026-04-27. Check whether the yield of wafers tested in the last 14 days (2026-04-13 to 2026-04-26) dropped compared with the earlier period. If it did, investigate the likely causes and report them.",
+   "window_start": "2026-04-13 00:00",
+   "window_end": "2026-04-27 00:00",
+   "truth": {
+    "kind": "maintenance_offset",
+    "cause_type": "maintenance",
+    "target_id": "MT-0038",
+    "equipment_id": "EQ-CV-03",
+    "product_id": null,
+    "onset_time": "2026-04-11 05:12",
+    "sensor": "temperature",
+    "distractor_drift": "EQ-LB-02-C1"
+   },
+   "stats": {
+    "affected_wafers_in_window": 252,
+    "mean_penalty": 3.61,
+    "slice_t": -6.5,
+    "drop_t": -4.7,
+    "affected_lots_in_window": 0,
+    "n_wafers": 2688
+   },
+   "db_hash": "e1c5b04aee56b031"
+  },
+  {
+   "case_id": "test-016",
+   "seed": 5015,
+   "kind": "product_equipment",
+   "attempt": 1,
+   "request": "Today is 2026-04-27. Check whether the yield of wafers tested in the last 14 days (2026-04-13 to 2026-04-26) dropped compared with the earlier period. If it did, investigate the likely causes and report them.",
+   "window_start": "2026-04-13 00:00",
+   "window_end": "2026-04-27 00:00",
+   "truth": {
+    "kind": "product_equipment",
+    "cause_type": "equipment",
+    "target_id": "EQ-EA-03",
+    "equipment_id": "EQ-EA-03",
+    "product_id": "P1",
+    "onset_time": "2026-04-10 11:49"
+   },
+   "stats": {
+    "affected_wafers_in_window": 138,
+    "mean_penalty": 9.43,
+    "slice_t": -14.4,
+    "drop_t": -4.6,
+    "affected_lots_in_window": 0,
+    "n_wafers": 2688
+   },
+   "db_hash": "e894322e9011de10"
+  },
+  {
+   "case_id": "test-017",
+   "seed": 5016,
+   "kind": "sensor_only",
+   "attempt": 0,
+   "request": "Today is 2026-04-27. Check whether the yield of wafers tested in the last 14 days (2026-04-13 to 2026-04-26) dropped compared with the earlier period. If it did, investigate the likely causes and report them.",
+   "window_start": "2026-04-13 00:00",
+   "window_end": "2026-04-27 00:00",
+   "truth": {
+    "kind": "sensor_only",
+    "cause_type": "none",
+    "target_id": null,
+    "equipment_id": null,
+    "product_id": null,
+    "onset_time": "2026-04-10 21:11",
+    "trap_chamber": "EQ-IM-01-C2",
+    "sensor": "tilt_angle"
+   },
+   "stats": {
+    "affected_wafers_in_window": 0,
+    "mean_penalty": 0.0,
+    "slice_t": null,
+    "drop_t": 0.8,
+    "affected_lots_in_window": 0,
+    "n_wafers": 2688
+   },
+   "db_hash": "d4457a1666f9c355"
+  },
+  {
+   "case_id": "test-018",
+   "seed": 5017,
+   "kind": "unexplained",
+   "attempt": 0,
+   "request": "Today is 2026-04-27. Check whether the yield of wafers tested in the last 14 days (2026-04-13 to 2026-04-26) dropped compared with the earlier period. If it did, investigate the likely causes and report them.",
+   "window_start": "2026-04-13 00:00",
+   "window_end": "2026-04-27 00:00",
+   "truth": {
+    "kind": "unexplained",
+    "cause_type": "unknown",
+    "target_id": null,
+    "equipment_id": null,
+    "product_id": null,
+    "onset_time": "2026-04-07 01:01"
+   },
+   "stats": {
+    "affected_wafers_in_window": 318,
+    "mean_penalty": 5.5,
+    "slice_t": -9.7,
+    "drop_t": -5.9,
+    "affected_lots_in_window": 53,
+    "n_wafers": 2688
+   },
+   "db_hash": "ab75561460f5279c"
+  },
+  {
+   "case_id": "test-019",
+   "seed": 5018,
+   "kind": "chamber_drift",
+   "attempt": 0,
+   "request": "Today is 2026-04-27. Check whether the yield of wafers tested in the last 14 days (2026-04-13 to 2026-04-26) dropped compared with the earlier period. If it did, investigate the likely causes and report them.",
+   "window_start": "2026-04-13 00:00",
+   "window_end": "2026-04-27 00:00",
+   "truth": {
+    "kind": "chamber_drift",
+    "cause_type": "chamber",
+    "target_id": "EQ-EB-02-C1",
+    "equipment_id": "EQ-EB-02",
+    "product_id": null,
+    "onset_time": "2026-04-08 20:28",
+    "sensor": "gas_flow"
+   },
+   "stats": {
+    "affected_wafers_in_window": 113,
+    "mean_penalty": 6.12,
+    "slice_t": -11.7,
+    "drop_t": -4.2,
+    "affected_lots_in_window": 0,
+    "n_wafers": 2688
+   },
+   "db_hash": "a1742eeab6841e32"
+  },
+  {
+   "case_id": "test-020",
+   "seed": 5019,
+   "kind": "recipe_change",
+   "attempt": 1,
+   "request": "Today is 2026-04-27. Check whether the yield of wafers tested in the last 14 days (2026-04-13 to 2026-04-26) dropped compared with the earlier period. If it did, investigate the likely causes and report them.",
+   "window_start": "2026-04-13 00:00",
+   "window_end": "2026-04-27 00:00",
+   "truth": {
+    "kind": "recipe_change",
+    "cause_type": "recipe",
+    "target_id": "RCP-CM-P2-v2",
+    "equipment_id": null,
+    "product_id": "P2",
+    "onset_time": "2026-04-14 12:17"
+   },
+   "stats": {
+    "affected_wafers_in_window": 258,
+    "mean_penalty": 3.98,
+    "slice_t": -10.4,
+    "drop_t": -4.5,
+    "affected_lots_in_window": 0,
+    "n_wafers": 2688
+   },
+   "db_hash": "9bbb8a679e30e2db"
+  },
+  {
+   "case_id": "test-021",
+   "seed": 5020,
+   "kind": "maintenance_offset",
+   "attempt": 0,
+   "request": "Today is 2026-04-27. Check whether the yield of wafers tested in the last 14 days (2026-04-13 to 2026-04-26) dropped compared with the earlier period. If it did, investigate the likely causes and report them.",
+   "window_start": "2026-04-13 00:00",
+   "window_end": "2026-04-27 00:00",
+   "truth": {
+    "kind": "maintenance_offset",
+    "cause_type": "maintenance",
+    "target_id": "MT-0040",
+    "equipment_id": "EQ-EA-02",
+    "product_id": null,
+    "onset_time": "2026-04-13 09:02",
+    "sensor": "gas_flow",
+    "distractor_drift": "EQ-CM-03-C2"
+   },
+   "stats": {
+    "affected_wafers_in_window": 186,
+    "mean_penalty": 2.49,
+    "slice_t": -4.5,
+    "drop_t": -3.3,
+    "affected_lots_in_window": 0,
+    "n_wafers": 2688
+   },
+   "db_hash": "2cd909ed8956865c"
+  },
+  {
+   "case_id": "test-022",
+   "seed": 5021,
+   "kind": "product_equipment",
+   "attempt": 6,
+   "request": "Today is 2026-04-27. Check whether the yield of wafers tested in the last 14 days (2026-04-13 to 2026-04-26) dropped compared with the earlier period. If it did, investigate the likely causes and report them.",
+   "window_start": "2026-04-13 00:00",
+   "window_end": "2026-04-27 00:00",
+   "truth": {
+    "kind": "product_equipment",
+    "cause_type": "equipment",
+    "target_id": "EQ-LB-01",
+    "equipment_id": "EQ-LB-01",
+    "product_id": "P1",
+    "onset_time": "2026-04-09 12:03",
+    "distractor_drift": "EQ-EB-01-C2"
+   },
+   "stats": {
+    "affected_wafers_in_window": 108,
+    "mean_penalty": 7.89,
+    "slice_t": -15.1,
+    "drop_t": -4.2,
+    "affected_lots_in_window": 0,
+    "n_wafers": 2688
+   },
+   "db_hash": "4a62808093761dde"
+  },
+  {
+   "case_id": "test-023",
+   "seed": 5022,
+   "kind": "sensor_only",
+   "attempt": 0,
+   "request": "Today is 2026-04-27. Check whether the yield of wafers tested in the last 14 days (2026-04-13 to 2026-04-26) dropped compared with the earlier period. If it did, investigate the likely causes and report them.",
+   "window_start": "2026-04-13 00:00",
+   "window_end": "2026-04-27 00:00",
+   "truth": {
+    "kind": "sensor_only",
+    "cause_type": "none",
+    "target_id": null,
+    "equipment_id": null,
+    "product_id": null,
+    "onset_time": "2026-04-11 11:03",
+    "trap_chamber": "EQ-PV-02-C1",
+    "sensor": "dc_power",
+    "distractor_drift": "EQ-LB-01-C1"
+   },
+   "stats": {
+    "affected_wafers_in_window": 0,
+    "mean_penalty": 0.0,
+    "slice_t": null,
+    "drop_t": -0.9,
+    "affected_lots_in_window": 0,
+    "n_wafers": 2688
+   },
+   "db_hash": "35ff37562d14bf66"
+  },
+  {
+   "case_id": "test-024",
+   "seed": 5023,
+   "kind": "unexplained",
+   "attempt": 0,
+   "request": "Today is 2026-04-27. Check whether the yield of wafers tested in the last 14 days (2026-04-13 to 2026-04-26) dropped compared with the earlier period. If it did, investigate the likely causes and report them.",
+   "window_start": "2026-04-13 00:00",
+   "window_end": "2026-04-27 00:00",
+   "truth": {
+    "kind": "unexplained",
+    "cause_type": "unknown",
+    "target_id": null,
+    "equipment_id": null,
+    "product_id": null,
+    "onset_time": "2026-04-08 01:43"
+   },
+   "stats": {
+    "affected_wafers_in_window": 318,
+    "mean_penalty": 6.7,
+    "slice_t": -15.1,
+    "drop_t": -6.7,
+    "affected_lots_in_window": 53,
+    "n_wafers": 2688
+   },
+   "db_hash": "e37ee9b1be540ff5"
+  },
+  {
+   "case_id": "test-025",
+   "seed": 5024,
+   "kind": "chamber_drift",
+   "attempt": 0,
+   "request": "Today is 2026-04-27. Check whether the yield of wafers tested in the last 14 days (2026-04-13 to 2026-04-26) dropped compared with the earlier period. If it did, investigate the likely causes and report them.",
+   "window_start": "2026-04-13 00:00",
+   "window_end": "2026-04-27 00:00",
+   "truth": {
+    "kind": "chamber_drift",
+    "cause_type": "chamber",
+    "target_id": "EQ-CV-01-C2",
+    "equipment_id": "EQ-CV-01",
+    "product_id": null,
+    "onset_time": "2026-04-15 06:16",
+    "sensor": "temperature",
+    "distractor_drift": "EQ-IM-01-C2"
+   },
+   "stats": {
+    "affected_wafers_in_window": 94,
+    "mean_penalty": 5.73,
+    "slice_t": -8.3,
+    "drop_t": -3.9,
+    "affected_lots_in_window": 0,
+    "n_wafers": 2688
+   },
+   "db_hash": "07ebd0699e6c52e5"
+  },
+  {
+   "case_id": "test-026",
+   "seed": 5025,
+   "kind": "recipe_change",
+   "attempt": 0,
+   "request": "Today is 2026-04-27. Check whether the yield of wafers tested in the last 14 days (2026-04-13 to 2026-04-26) dropped compared with the earlier period. If it did, investigate the likely causes and report them.",
+   "window_start": "2026-04-13 00:00",
+   "window_end": "2026-04-27 00:00",
+   "truth": {
+    "kind": "recipe_change",
+    "cause_type": "recipe",
+    "target_id": "RCP-IM-P2-v2",
+    "equipment_id": null,
+    "product_id": "P2",
+    "onset_time": "2026-04-10 13:58"
+   },
+   "stats": {
+    "affected_wafers_in_window": 240,
+    "mean_penalty": 5.86,
+    "slice_t": -12.9,
+    "drop_t": -6.7,
+    "affected_lots_in_window": 0,
+    "n_wafers": 2688
+   },
+   "db_hash": "fd60cab18278bf2e"
+  },
+  {
+   "case_id": "test-027",
+   "seed": 5026,
+   "kind": "maintenance_offset",
+   "attempt": 2,
+   "request": "Today is 2026-04-27. Check whether the yield of wafers tested in the last 14 days (2026-04-13 to 2026-04-26) dropped compared with the earlier period. If it did, investigate the likely causes and report them.",
+   "window_start": "2026-04-13 00:00",
+   "window_end": "2026-04-27 00:00",
+   "truth": {
+    "kind": "maintenance_offset",
+    "cause_type": "maintenance",
+    "target_id": "MT-0039",
+    "equipment_id": "EQ-EA-01",
+    "product_id": null,
+    "onset_time": "2026-04-10 09:25",
+    "sensor": "pressure",
+    "distractor_drift": "EQ-CM-03-C1"
+   },
+   "stats": {
+    "affected_wafers_in_window": 312,
+    "mean_penalty": 3.05,
+    "slice_t": -8.3,
+    "drop_t": -4.9,
+    "affected_lots_in_window": 0,
+    "n_wafers": 2688
+   },
+   "db_hash": "6f668c564c89af92"
+  },
+  {
+   "case_id": "test-028",
+   "seed": 5027,
+   "kind": "product_equipment",
+   "attempt": 2,
+   "request": "Today is 2026-04-27. Check whether the yield of wafers tested in the last 14 days (2026-04-13 to 2026-04-26) dropped compared with the earlier period. If it did, investigate the likely causes and report them.",
+   "window_start": "2026-04-13 00:00",
+   "window_end": "2026-04-27 00:00",
+   "truth": {
+    "kind": "product_equipment",
+    "cause_type": "equipment",
+    "target_id": "EQ-LB-01",
+    "equipment_id": "EQ-LB-01",
+    "product_id": "P1",
+    "onset_time": "2026-04-15 16:59",
+    "distractor_drift": "EQ-CM-03-C1"
+   },
+   "stats": {
+    "affected_wafers_in_window": 126,
+    "mean_penalty": 5.11,
+    "slice_t": -10.6,
+    "drop_t": -4.4,
+    "affected_lots_in_window": 0,
+    "n_wafers": 2688
+   },
+   "db_hash": "41cbfd18f5b26c7c"
+  },
+  {
+   "case_id": "test-029",
+   "seed": 5028,
+   "kind": "sensor_only",
+   "attempt": 0,
+   "request": "Today is 2026-04-27. Check whether the yield of wafers tested in the last 14 days (2026-04-13 to 2026-04-26) dropped compared with the earlier period. If it did, investigate the likely causes and report them.",
+   "window_start": "2026-04-13 00:00",
+   "window_end": "2026-04-27 00:00",
+   "truth": {
+    "kind": "sensor_only",
+    "cause_type": "none",
+    "target_id": null,
+    "equipment_id": null,
+    "product_id": null,
+    "onset_time": "2026-04-13 21:21",
+    "trap_chamber": "EQ-EB-01-C2",
+    "sensor": "gas_flow"
+   },
+   "stats": {
+    "affected_wafers_in_window": 0,
+    "mean_penalty": 0.0,
+    "slice_t": null,
+    "drop_t": -0.7,
+    "affected_lots_in_window": 0,
+    "n_wafers": 2688
+   },
+   "db_hash": "61c2368f600b2bd0"
+  },
+  {
+   "case_id": "test-030",
+   "seed": 5029,
+   "kind": "unexplained",
+   "attempt": 0,
+   "request": "Today is 2026-04-27. Check whether the yield of wafers tested in the last 14 days (2026-04-13 to 2026-04-26) dropped compared with the earlier period. If it did, investigate the likely causes and report them.",
+   "window_start": "2026-04-13 00:00",
+   "window_end": "2026-04-27 00:00",
+   "truth": {
+    "kind": "unexplained",
+    "cause_type": "unknown",
+    "target_id": null,
+    "equipment_id": null,
+    "product_id": null,
+    "onset_time": "2026-04-12 02:36"
+   },
+   "stats": {
+    "affected_wafers_in_window": 288,
+    "mean_penalty": 4.97,
+    "slice_t": -11.8,
+    "drop_t": -6.6,
+    "affected_lots_in_window": 48,
+    "n_wafers": 2688
+   },
+   "db_hash": "ba04087174caa4c1"
+  },
+  {
+   "case_id": "test-031",
+   "seed": 5030,
+   "kind": "chamber_drift",
+   "attempt": 0,
+   "request": "Today is 2026-04-27. Check whether the yield of wafers tested in the last 14 days (2026-04-13 to 2026-04-26) dropped compared with the earlier period. If it did, investigate the likely causes and report them.",
+   "window_start": "2026-04-13 00:00",
+   "window_end": "2026-04-27 00:00",
+   "truth": {
+    "kind": "chamber_drift",
+    "cause_type": "chamber",
+    "target_id": "EQ-EB-01-C1",
+    "equipment_id": "EQ-EB-01",
+    "product_id": null,
+    "onset_time": "2026-04-13 03:40",
+    "sensor": "rf_power"
+   },
+   "stats": {
+    "affected_wafers_in_window": 113,
+    "mean_penalty": 5.09,
+    "slice_t": -9.7,
+    "drop_t": -3.7,
+    "affected_lots_in_window": 0,
+    "n_wafers": 2688
+   },
+   "db_hash": "8a4b04069e846872"
+  },
+  {
+   "case_id": "test-032",
+   "seed": 5031,
+   "kind": "recipe_change",
+   "attempt": 0,
+   "request": "Today is 2026-04-27. Check whether the yield of wafers tested in the last 14 days (2026-04-13 to 2026-04-26) dropped compared with the earlier period. If it did, investigate the likely causes and report them.",
+   "window_start": "2026-04-13 00:00",
+   "window_end": "2026-04-27 00:00",
+   "truth": {
+    "kind": "recipe_change",
+    "cause_type": "recipe",
+    "target_id": "RCP-CM-P1-v2",
+    "equipment_id": null,
+    "product_id": "P1",
+    "onset_time": "2026-04-14 13:27"
+   },
+   "stats": {
+    "affected_wafers_in_window": 246,
+    "mean_penalty": 4.21,
+    "slice_t": -12.5,
+    "drop_t": -5.8,
+    "affected_lots_in_window": 0,
+    "n_wafers": 2688
+   },
+   "db_hash": "449d87d94fc483a4"
+  },
+  {
+   "case_id": "test-033",
+   "seed": 5032,
+   "kind": "maintenance_offset",
+   "attempt": 0,
+   "request": "Today is 2026-04-27. Check whether the yield of wafers tested in the last 14 days (2026-04-13 to 2026-04-26) dropped compared with the earlier period. If it did, investigate the likely causes and report them.",
+   "window_start": "2026-04-13 00:00",
+   "window_end": "2026-04-27 00:00",
+   "truth": {
+    "kind": "maintenance_offset",
+    "cause_type": "maintenance",
+    "target_id": "MT-0042",
+    "equipment_id": "EQ-CV-03",
+    "product_id": null,
+    "onset_time": "2026-04-10 20:03",
+    "sensor": "temperature",
+    "distractor_drift": "EQ-LA-03-C1"
+   },
+   "stats": {
+    "affected_wafers_in_window": 234,
+    "mean_penalty": 4.81,
+    "slice_t": -11.9,
+    "drop_t": -5.4,
+    "affected_lots_in_window": 0,
+    "n_wafers": 2688
+   },
+   "db_hash": "d8b098f213d7f30e"
+  },
+  {
+   "case_id": "test-034",
+   "seed": 5033,
+   "kind": "product_equipment",
+   "attempt": 1,
+   "request": "Today is 2026-04-27. Check whether the yield of wafers tested in the last 14 days (2026-04-13 to 2026-04-26) dropped compared with the earlier period. If it did, investigate the likely causes and report them.",
+   "window_start": "2026-04-13 00:00",
+   "window_end": "2026-04-27 00:00",
+   "truth": {
+    "kind": "product_equipment",
+    "cause_type": "equipment",
+    "target_id": "EQ-EB-03",
+    "equipment_id": "EQ-EB-03",
+    "product_id": "P1",
+    "onset_time": "2026-04-15 21:03"
+   },
+   "stats": {
+    "affected_wafers_in_window": 80,
+    "mean_penalty": 6.07,
+    "slice_t": -10.3,
+    "drop_t": -3.1,
+    "affected_lots_in_window": 0,
+    "n_wafers": 2688
+   },
+   "db_hash": "ffe8661c3d8f9e28"
+  },
+  {
+   "case_id": "test-035",
+   "seed": 5034,
+   "kind": "sensor_only",
+   "attempt": 0,
+   "request": "Today is 2026-04-27. Check whether the yield of wafers tested in the last 14 days (2026-04-13 to 2026-04-26) dropped compared with the earlier period. If it did, investigate the likely causes and report them.",
+   "window_start": "2026-04-13 00:00",
+   "window_end": "2026-04-27 00:00",
+   "truth": {
+    "kind": "sensor_only",
+    "cause_type": "none",
+    "target_id": null,
+    "equipment_id": null,
+    "product_id": null,
+    "onset_time": "2026-04-15 09:02",
+    "trap_chamber": "EQ-PV-02-C2",
+    "sensor": "pressure",
+    "distractor_drift": "EQ-EB-01-C2"
+   },
+   "stats": {
+    "affected_wafers_in_window": 0,
+    "mean_penalty": 0.0,
+    "slice_t": null,
+    "drop_t": 1.5,
+    "affected_lots_in_window": 0,
+    "n_wafers": 2688
+   },
+   "db_hash": "394fe678ebf58f96"
+  },
+  {
+   "case_id": "test-036",
+   "seed": 5035,
+   "kind": "unexplained",
+   "attempt": 0,
+   "request": "Today is 2026-04-27. Check whether the yield of wafers tested in the last 14 days (2026-04-13 to 2026-04-26) dropped compared with the earlier period. If it did, investigate the likely causes and report them.",
+   "window_start": "2026-04-13 00:00",
+   "window_end": "2026-04-27 00:00",
+   "truth": {
+    "kind": "unexplained",
+    "cause_type": "unknown",
+    "target_id": null,
+    "equipment_id": null,
+    "product_id": null,
+    "onset_time": "2026-04-07 10:40",
+    "distractor_drift": "EQ-LB-03-C2"
+   },
+   "stats": {
+    "affected_wafers_in_window": 294,
+    "mean_penalty": 3.42,
+    "slice_t": -7.2,
+    "drop_t": -5.7,
+    "affected_lots_in_window": 49,
+    "n_wafers": 2688
+   },
+   "db_hash": "cc46dc7016ff1e5f"
+  },
+  {
+   "case_id": "test-037",
+   "seed": 5036,
+   "kind": "chamber_drift",
+   "attempt": 1,
+   "request": "Today is 2026-04-27. Check whether the yield of wafers tested in the last 14 days (2026-04-13 to 2026-04-26) dropped compared with the earlier period. If it did, investigate the likely causes and report them.",
+   "window_start": "2026-04-13 00:00",
+   "window_end": "2026-04-27 00:00",
+   "truth": {
+    "kind": "chamber_drift",
+    "cause_type": "chamber",
+    "target_id": "EQ-CM-01-C1",
+    "equipment_id": "EQ-CM-01",
+    "product_id": null,
+    "onset_time": "2026-04-07 16:01",
+    "sensor": "slurry_flow",
+    "distractor_drift": "EQ-LB-03-C1"
+   },
+   "stats": {
+    "affected_wafers_in_window": 92,
+    "mean_penalty": 7.1,
+    "slice_t": -15.7,
+    "drop_t": -5.1,
+    "affected_lots_in_window": 0,
+    "n_wafers": 2688
+   },
+   "db_hash": "4405f5986f199e90"
+  },
+  {
+   "case_id": "test-038",
+   "seed": 5037,
+   "kind": "recipe_change",
+   "attempt": 0,
+   "request": "Today is 2026-04-27. Check whether the yield of wafers tested in the last 14 days (2026-04-13 to 2026-04-26) dropped compared with the earlier period. If it did, investigate the likely causes and report them.",
+   "window_start": "2026-04-13 00:00",
+   "window_end": "2026-04-27 00:00",
+   "truth": {
+    "kind": "recipe_change",
+    "cause_type": "recipe",
+    "target_id": "RCP-IM-P1-v2",
+    "equipment_id": null,
+    "product_id": "P1",
+    "onset_time": "2026-04-15 23:58"
+   },
+   "stats": {
+    "affected_wafers_in_window": 174,
+    "mean_penalty": 2.31,
+    "slice_t": -5.9,
+    "drop_t": -3.3,
+    "affected_lots_in_window": 0,
+    "n_wafers": 2688
+   },
+   "db_hash": "3cc1482c98dd9cc0"
+  },
+  {
+   "case_id": "test-039",
+   "seed": 5038,
+   "kind": "maintenance_offset",
+   "attempt": 0,
+   "request": "Today is 2026-04-27. Check whether the yield of wafers tested in the last 14 days (2026-04-13 to 2026-04-26) dropped compared with the earlier period. If it did, investigate the likely causes and report them.",
+   "window_start": "2026-04-13 00:00",
+   "window_end": "2026-04-27 00:00",
+   "truth": {
+    "kind": "maintenance_offset",
+    "cause_type": "maintenance",
+    "target_id": "MT-0034",
+    "equipment_id": "EQ-LB-02",
+    "product_id": null,
+    "onset_time": "2026-04-08 06:05",
+    "sensor": "dose"
+   },
+   "stats": {
+    "affected_wafers_in_window": 198,
+    "mean_penalty": 3.82,
+    "slice_t": -11.4,
+    "drop_t": -4.2,
+    "affected_lots_in_window": 0,
+    "n_wafers": 2688
+   },
+   "db_hash": "01669d09d5caf932"
+  },
+  {
+   "case_id": "test-040",
+   "seed": 5039,
+   "kind": "product_equipment",
+   "attempt": 0,
+   "request": "Today is 2026-04-27. Check whether the yield of wafers tested in the last 14 days (2026-04-13 to 2026-04-26) dropped compared with the earlier period. If it did, investigate the likely causes and report them.",
+   "window_start": "2026-04-13 00:00",
+   "window_end": "2026-04-27 00:00",
+   "truth": {
+    "kind": "product_equipment",
+    "cause_type": "equipment",
+    "target_id": "EQ-PV-02",
+    "equipment_id": "EQ-PV-02",
+    "product_id": "P3",
+    "onset_time": "2026-04-15 04:21"
+   },
+   "stats": {
+    "affected_wafers_in_window": 112,
+    "mean_penalty": 7.84,
+    "slice_t": -15.5,
+    "drop_t": -3.9,
+    "affected_lots_in_window": 0,
+    "n_wafers": 2688
+   },
+   "db_hash": "bf2d1729dc5acbcc"
+  },
+  {
+   "case_id": "test-041",
+   "seed": 5040,
+   "kind": "sensor_only",
+   "attempt": 0,
+   "request": "Today is 2026-04-27. Check whether the yield of wafers tested in the last 14 days (2026-04-13 to 2026-04-26) dropped compared with the earlier period. If it did, investigate the likely causes and report them.",
+   "window_start": "2026-04-13 00:00",
+   "window_end": "2026-04-27 00:00",
+   "truth": {
+    "kind": "sensor_only",
+    "cause_type": "none",
+    "target_id": null,
+    "equipment_id": null,
+    "product_id": null,
+    "onset_time": "2026-04-09 19:29",
+    "trap_chamber": "EQ-LA-03-C1",
+    "sensor": "focus"
+   },
+   "stats": {
+    "affected_wafers_in_window": 0,
+    "mean_penalty": 0.0,
+    "slice_t": null,
+    "drop_t": 0.4,
+    "affected_lots_in_window": 0,
+    "n_wafers": 2688
+   },
+   "db_hash": "4dcfe5a3fe491c9e"
+  },
+  {
+   "case_id": "test-042",
+   "seed": 5041,
+   "kind": "unexplained",
+   "attempt": 0,
+   "request": "Today is 2026-04-27. Check whether the yield of wafers tested in the last 14 days (2026-04-13 to 2026-04-26) dropped compared with the earlier period. If it did, investigate the likely causes and report them.",
+   "window_start": "2026-04-13 00:00",
+   "window_end": "2026-04-27 00:00",
+   "truth": {
+    "kind": "unexplained",
+    "cause_type": "unknown",
+    "target_id": null,
+    "equipment_id": null,
+    "product_id": null,
+    "onset_time": "2026-04-07 04:09",
+    "distractor_drift": "EQ-LA-02-C1"
+   },
+   "stats": {
+    "affected_wafers_in_window": 366,
+    "mean_penalty": 4.17,
+    "slice_t": -10.1,
+    "drop_t": -6.0,
+    "affected_lots_in_window": 61,
+    "n_wafers": 2688
+   },
+   "db_hash": "96ede58915bef405"
+  },
+  {
+   "case_id": "test-043",
+   "seed": 5042,
+   "kind": "chamber_drift",
+   "attempt": 0,
+   "request": "Today is 2026-04-27. Check whether the yield of wafers tested in the last 14 days (2026-04-13 to 2026-04-26) dropped compared with the earlier period. If it did, investigate the likely causes and report them.",
+   "window_start": "2026-04-13 00:00",
+   "window_end": "2026-04-27 00:00",
+   "truth": {
+    "kind": "chamber_drift",
+    "cause_type": "chamber",
+    "target_id": "EQ-LA-02-C2",
+    "equipment_id": "EQ-LA-02",
+    "product_id": null,
+    "onset_time": "2026-04-09 18:51",
+    "sensor": "focus",
+    "distractor_drift": "EQ-EA-01-C2"
+   },
+   "stats": {
+    "affected_wafers_in_window": 98,
+    "mean_penalty": 8.26,
+    "slice_t": -15.6,
+    "drop_t": -5.1,
+    "affected_lots_in_window": 0,
+    "n_wafers": 2688
+   },
+   "db_hash": "0a1323b7d6a9857e"
+  },
+  {
+   "case_id": "test-044",
+   "seed": 5043,
+   "kind": "recipe_change",
+   "attempt": 0,
+   "request": "Today is 2026-04-27. Check whether the yield of wafers tested in the last 14 days (2026-04-13 to 2026-04-26) dropped compared with the earlier period. If it did, investigate the likely causes and report them.",
+   "window_start": "2026-04-13 00:00",
+   "window_end": "2026-04-27 00:00",
+   "truth": {
+    "kind": "recipe_change",
+    "cause_type": "recipe",
+    "target_id": "RCP-IM-P2-v2",
+    "equipment_id": null,
+    "product_id": "P2",
+    "onset_time": "2026-04-11 01:36"
+   },
+   "stats": {
+    "affected_wafers_in_window": 234,
+    "mean_penalty": 4.11,
+    "slice_t": -8.2,
+    "drop_t": -4.4,
+    "affected_lots_in_window": 0,
+    "n_wafers": 2688
+   },
+   "db_hash": "5d8c0b0b45e00699"
+  },
+  {
+   "case_id": "test-045",
+   "seed": 5044,
+   "kind": "maintenance_offset",
+   "attempt": 0,
+   "request": "Today is 2026-04-27. Check whether the yield of wafers tested in the last 14 days (2026-04-13 to 2026-04-26) dropped compared with the earlier period. If it did, investigate the likely causes and report them.",
+   "window_start": "2026-04-13 00:00",
+   "window_end": "2026-04-27 00:00",
+   "truth": {
+    "kind": "maintenance_offset",
+    "cause_type": "maintenance",
+    "target_id": "MT-0041",
+    "equipment_id": "EQ-EB-01",
+    "product_id": null,
+    "onset_time": "2026-04-13 01:20",
+    "sensor": "gas_flow"
+   },
+   "stats": {
+    "affected_wafers_in_window": 222,
+    "mean_penalty": 3.27,
+    "slice_t": -6.9,
+    "drop_t": -4.8,
+    "affected_lots_in_window": 0,
+    "n_wafers": 2688
+   },
+   "db_hash": "100bf16ad66dab6b"
+  },
+  {
+   "case_id": "test-046",
+   "seed": 5045,
+   "kind": "product_equipment",
+   "attempt": 1,
+   "request": "Today is 2026-04-27. Check whether the yield of wafers tested in the last 14 days (2026-04-13 to 2026-04-26) dropped compared with the earlier period. If it did, investigate the likely causes and report them.",
+   "window_start": "2026-04-13 00:00",
+   "window_end": "2026-04-27 00:00",
+   "truth": {
+    "kind": "product_equipment",
+    "cause_type": "equipment",
+    "target_id": "EQ-EB-01",
+    "equipment_id": "EQ-EB-01",
+    "product_id": "P2",
+    "onset_time": "2026-04-07 04:58",
+    "distractor_drift": "EQ-EA-02-C2"
+   },
+   "stats": {
+    "affected_wafers_in_window": 90,
+    "mean_penalty": 4.5,
+    "slice_t": -5.8,
+    "drop_t": -3.3,
+    "affected_lots_in_window": 0,
+    "n_wafers": 2688
+   },
+   "db_hash": "0eee999cef9ec8ca"
+  },
+  {
+   "case_id": "test-047",
+   "seed": 5046,
+   "kind": "sensor_only",
+   "attempt": 0,
+   "request": "Today is 2026-04-27. Check whether the yield of wafers tested in the last 14 days (2026-04-13 to 2026-04-26) dropped compared with the earlier period. If it did, investigate the likely causes and report them.",
+   "window_start": "2026-04-13 00:00",
+   "window_end": "2026-04-27 00:00",
+   "truth": {
+    "kind": "sensor_only",
+    "cause_type": "none",
+    "target_id": null,
+    "equipment_id": null,
+    "product_id": null,
+    "onset_time": "2026-04-10 11:59",
+    "trap_chamber": "EQ-LA-02-C2",
+    "sensor": "dose",
+    "distractor_drift": "EQ-PV-01-C1"
+   },
+   "stats": {
+    "affected_wafers_in_window": 0,
+    "mean_penalty": 0.0,
+    "slice_t": null,
+    "drop_t": 0.7,
+    "affected_lots_in_window": 0,
+    "n_wafers": 2688
+   },
+   "db_hash": "f50bc7654c4795b4"
+  },
+  {
+   "case_id": "test-048",
+   "seed": 5047,
+   "kind": "unexplained",
+   "attempt": 0,
+   "request": "Today is 2026-04-27. Check whether the yield of wafers tested in the last 14 days (2026-04-13 to 2026-04-26) dropped compared with the earlier period. If it did, investigate the likely causes and report them.",
+   "window_start": "2026-04-13 00:00",
+   "window_end": "2026-04-27 00:00",
+   "truth": {
+    "kind": "unexplained",
+    "cause_type": "unknown",
+    "target_id": null,
+    "equipment_id": null,
+    "product_id": null,
+    "onset_time": "2026-04-06 13:39"
+   },
+   "stats": {
+    "affected_wafers_in_window": 174,
+    "mean_penalty": 6.61,
+    "slice_t": -10.8,
+    "drop_t": -5.3,
+    "affected_lots_in_window": 29,
+    "n_wafers": 2688
+   },
+   "db_hash": "f5b16e99489368ef"
+  },
+  {
+   "case_id": "test-049",
+   "seed": 5048,
+   "kind": "chamber_drift",
+   "attempt": 0,
+   "request": "Today is 2026-04-27. Check whether the yield of wafers tested in the last 14 days (2026-04-13 to 2026-04-26) dropped compared with the earlier period. If it did, investigate the likely causes and report them.",
+   "window_start": "2026-04-13 00:00",
+   "window_end": "2026-04-27 00:00",
+   "truth": {
+    "kind": "chamber_drift",
+    "cause_type": "chamber",
+    "target_id": "EQ-IM-02-C1",
+    "equipment_id": "EQ-IM-02",
+    "product_id": null,
+    "onset_time": "2026-04-09 02:27",
+    "sensor": "tilt_angle"
+   },
+   "stats": {
+    "affected_wafers_in_window": 115,
+    "mean_penalty": 6.07,
+    "slice_t": -12.3,
+    "drop_t": -4.8,
+    "affected_lots_in_window": 0,
+    "n_wafers": 2688
+   },
+   "db_hash": "6df3d3b3b1776e32"
+  },
+  {
+   "case_id": "test-050",
+   "seed": 5049,
+   "kind": "recipe_change",
+   "attempt": 0,
+   "request": "Today is 2026-04-27. Check whether the yield of wafers tested in the last 14 days (2026-04-13 to 2026-04-26) dropped compared with the earlier period. If it did, investigate the likely causes and report them.",
+   "window_start": "2026-04-13 00:00",
+   "window_end": "2026-04-27 00:00",
+   "truth": {
+    "kind": "recipe_change",
+    "cause_type": "recipe",
+    "target_id": "RCP-IM-P1-v2",
+    "equipment_id": null,
+    "product_id": "P1",
+    "onset_time": "2026-04-12 18:15",
+    "distractor_drift": "EQ-LB-01-C1"
+   },
+   "stats": {
+    "affected_wafers_in_window": 318,
+    "mean_penalty": 5.34,
+    "slice_t": -12.6,
+    "drop_t": -6.9,
+    "affected_lots_in_window": 0,
+    "n_wafers": 2688
+   },
+   "db_hash": "b7531247516d3d9c"
+  },
+  {
+   "case_id": "test-051",
+   "seed": 5050,
+   "kind": "maintenance_offset",
+   "attempt": 0,
+   "request": "Today is 2026-04-27. Check whether the yield of wafers tested in the last 14 days (2026-04-13 to 2026-04-26) dropped compared with the earlier period. If it did, investigate the likely causes and report them.",
+   "window_start": "2026-04-13 00:00",
+   "window_end": "2026-04-27 00:00",
+   "truth": {
+    "kind": "maintenance_offset",
+    "cause_type": "maintenance",
+    "target_id": "MT-0039",
+    "equipment_id": "EQ-IM-02",
+    "product_id": null,
+    "onset_time": "2026-04-09 16:09",
+    "sensor": "beam_current"
+   },
+   "stats": {
+    "affected_wafers_in_window": 240,
+    "mean_penalty": 4.96,
+    "slice_t": -7.8,
+    "drop_t": -4.9,
+    "affected_lots_in_window": 0,
+    "n_wafers": 2688
+   },
+   "db_hash": "2a6352faa56827e2"
+  },
+  {
+   "case_id": "test-052",
+   "seed": 5051,
+   "kind": "product_equipment",
+   "attempt": 0,
+   "request": "Today is 2026-04-27. Check whether the yield of wafers tested in the last 14 days (2026-04-13 to 2026-04-26) dropped compared with the earlier period. If it did, investigate the likely causes and report them.",
+   "window_start": "2026-04-13 00:00",
+   "window_end": "2026-04-27 00:00",
+   "truth": {
+    "kind": "product_equipment",
+    "cause_type": "equipment",
+    "target_id": "EQ-CM-03",
+    "equipment_id": "EQ-CM-03",
+    "product_id": "P2",
+    "onset_time": "2026-04-10 05:38"
+   },
+   "stats": {
+    "affected_wafers_in_window": 96,
+    "mean_penalty": 6.74,
+    "slice_t": -12.3,
+    "drop_t": -3.3,
+    "affected_lots_in_window": 0,
+    "n_wafers": 2688
+   },
+   "db_hash": "b3786b1979c680ae"
+  },
+  {
+   "case_id": "test-053",
+   "seed": 5052,
+   "kind": "sensor_only",
+   "attempt": 0,
+   "request": "Today is 2026-04-27. Check whether the yield of wafers tested in the last 14 days (2026-04-13 to 2026-04-26) dropped compared with the earlier period. If it did, investigate the likely causes and report them.",
+   "window_start": "2026-04-13 00:00",
+   "window_end": "2026-04-27 00:00",
+   "truth": {
+    "kind": "sensor_only",
+    "cause_type": "none",
+    "target_id": null,
+    "equipment_id": null,
+    "product_id": null,
+    "onset_time": "2026-04-09 19:36",
+    "trap_chamber": "EQ-CM-03-C2",
+    "sensor": "slurry_flow"
+   },
+   "stats": {
+    "affected_wafers_in_window": 0,
+    "mean_penalty": 0.0,
+    "slice_t": null,
+    "drop_t": 1.7,
+    "affected_lots_in_window": 0,
+    "n_wafers": 2688
+   },
+   "db_hash": "f486fbaa59d5d3d2"
+  },
+  {
+   "case_id": "test-054",
+   "seed": 5053,
+   "kind": "unexplained",
+   "attempt": 0,
+   "request": "Today is 2026-04-27. Check whether the yield of wafers tested in the last 14 days (2026-04-13 to 2026-04-26) dropped compared with the earlier period. If it did, investigate the likely causes and report them.",
+   "window_start": "2026-04-13 00:00",
+   "window_end": "2026-04-27 00:00",
+   "truth": {
+    "kind": "unexplained",
+    "cause_type": "unknown",
+    "target_id": null,
+    "equipment_id": null,
+    "product_id": null,
+    "onset_time": "2026-04-12 17:40"
+   },
+   "stats": {
+    "affected_wafers_in_window": 264,
+    "mean_penalty": 4.36,
+    "slice_t": -11.1,
+    "drop_t": -5.0,
+    "affected_lots_in_window": 44,
+    "n_wafers": 2688
+   },
+   "db_hash": "a1a811c8f8b66755"
+  },
+  {
+   "case_id": "test-055",
+   "seed": 5054,
+   "kind": "chamber_drift",
+   "attempt": 1,
+   "request": "Today is 2026-04-27. Check whether the yield of wafers tested in the last 14 days (2026-04-13 to 2026-04-26) dropped compared with the earlier period. If it did, investigate the likely causes and report them.",
+   "window_start": "2026-04-13 00:00",
+   "window_end": "2026-04-27 00:00",
+   "truth": {
+    "kind": "chamber_drift",
+    "cause_type": "chamber",
+    "target_id": "EQ-PV-03-C1",
+    "equipment_id": "EQ-PV-03",
+    "product_id": null,
+    "onset_time": "2026-04-09 01:17",
+    "sensor": "dc_power"
+   },
+   "stats": {
+    "affected_wafers_in_window": 149,
+    "mean_penalty": 5.03,
+    "slice_t": -10.6,
+    "drop_t": -4.5,
+    "affected_lots_in_window": 0,
+    "n_wafers": 2688
+   },
+   "db_hash": "3c749ee90620e800"
+  },
+  {
+   "case_id": "test-056",
+   "seed": 5055,
+   "kind": "recipe_change",
+   "attempt": 0,
+   "request": "Today is 2026-04-27. Check whether the yield of wafers tested in the last 14 days (2026-04-13 to 2026-04-26) dropped compared with the earlier period. If it did, investigate the likely causes and report them.",
+   "window_start": "2026-04-13 00:00",
+   "window_end": "2026-04-27 00:00",
+   "truth": {
+    "kind": "recipe_change",
+    "cause_type": "recipe",
+    "target_id": "RCP-EB-P2-v2",
+    "equipment_id": null,
+    "product_id": "P2",
+    "onset_time": "2026-04-13 11:00",
+    "distractor_drift": "EQ-EB-03-C1"
+   },
+   "stats": {
+    "affected_wafers_in_window": 198,
+    "mean_penalty": 5.8,
+    "slice_t": -12.5,
+    "drop_t": -4.8,
+    "affected_lots_in_window": 0,
+    "n_wafers": 2688
+   },
+   "db_hash": "4d6395bbbc8f48a6"
+  },
+  {
+   "case_id": "test-057",
+   "seed": 5056,
+   "kind": "maintenance_offset",
+   "attempt": 0,
+   "request": "Today is 2026-04-27. Check whether the yield of wafers tested in the last 14 days (2026-04-13 to 2026-04-26) dropped compared with the earlier period. If it did, investigate the likely causes and report them.",
+   "window_start": "2026-04-13 00:00",
+   "window_end": "2026-04-27 00:00",
+   "truth": {
+    "kind": "maintenance_offset",
+    "cause_type": "maintenance",
+    "target_id": "MT-0042",
+    "equipment_id": "EQ-PV-03",
+    "product_id": null,
+    "onset_time": "2026-04-10 16:06",
+    "sensor": "pressure"
+   },
+   "stats": {
+    "affected_wafers_in_window": 258,
+    "mean_penalty": 2.66,
+    "slice_t": -6.8,
+    "drop_t": -3.5,
+    "affected_lots_in_window": 0,
+    "n_wafers": 2688
+   },
+   "db_hash": "45174547b6e2f981"
+  },
+  {
+   "case_id": "test-058",
+   "seed": 5057,
+   "kind": "product_equipment",
+   "attempt": 1,
+   "request": "Today is 2026-04-27. Check whether the yield of wafers tested in the last 14 days (2026-04-13 to 2026-04-26) dropped compared with the earlier period. If it did, investigate the likely causes and report them.",
+   "window_start": "2026-04-13 00:00",
+   "window_end": "2026-04-27 00:00",
+   "truth": {
+    "kind": "product_equipment",
+    "cause_type": "equipment",
+    "target_id": "EQ-PV-03",
+    "equipment_id": "EQ-PV-03",
+    "product_id": "P1",
+    "onset_time": "2026-04-08 12:52",
+    "distractor_drift": "EQ-IM-01-C2"
+   },
+   "stats": {
+    "affected_wafers_in_window": 144,
+    "mean_penalty": 6.92,
+    "slice_t": -11.3,
+    "drop_t": -3.3,
+    "affected_lots_in_window": 0,
+    "n_wafers": 2688
+   },
+   "db_hash": "dc461b9e50736be3"
+  },
+  {
+   "case_id": "test-059",
+   "seed": 5058,
+   "kind": "sensor_only",
+   "attempt": 0,
+   "request": "Today is 2026-04-27. Check whether the yield of wafers tested in the last 14 days (2026-04-13 to 2026-04-26) dropped compared with the earlier period. If it did, investigate the likely causes and report them.",
+   "window_start": "2026-04-13 00:00",
+   "window_end": "2026-04-27 00:00",
+   "truth": {
+    "kind": "sensor_only",
+    "cause_type": "none",
+    "target_id": null,
+    "equipment_id": null,
+    "product_id": null,
+    "onset_time": "2026-04-14 07:37",
+    "trap_chamber": "EQ-CM-02-C2",
+    "sensor": "slurry_flow"
+   },
+   "stats": {
+    "affected_wafers_in_window": 0,
+    "mean_penalty": 0.0,
+    "slice_t": null,
+    "drop_t": -0.8,
+    "affected_lots_in_window": 0,
+    "n_wafers": 2688
+   },
+   "db_hash": "929d24c30278edf2"
+  },
+  {
+   "case_id": "test-060",
+   "seed": 5059,
+   "kind": "unexplained",
+   "attempt": 0,
+   "request": "Today is 2026-04-27. Check whether the yield of wafers tested in the last 14 days (2026-04-13 to 2026-04-26) dropped compared with the earlier period. If it did, investigate the likely causes and report them.",
+   "window_start": "2026-04-13 00:00",
+   "window_end": "2026-04-27 00:00",
+   "truth": {
+    "kind": "unexplained",
+    "cause_type": "unknown",
+    "target_id": null,
+    "equipment_id": null,
+    "product_id": null,
+    "onset_time": "2026-04-12 18:24"
+   },
+   "stats": {
+    "affected_wafers_in_window": 252,
+    "mean_penalty": 6.82,
+    "slice_t": -16.9,
+    "drop_t": -6.8,
+    "affected_lots_in_window": 42,
+    "n_wafers": 2688
+   },
+   "db_hash": "f572aa04a5214d61"
+  },
+  {
+   "case_id": "test-061",
+   "seed": 5060,
+   "kind": "chamber_drift",
+   "attempt": 0,
+   "request": "Today is 2026-04-27. Check whether the yield of wafers tested in the last 14 days (2026-04-13 to 2026-04-26) dropped compared with the earlier period. If it did, investigate the likely causes and report them.",
+   "window_start": "2026-04-13 00:00",
+   "window_end": "2026-04-27 00:00",
+   "truth": {
+    "kind": "chamber_drift",
+    "cause_type": "chamber",
+    "target_id": "EQ-EB-01-C2",
+    "equipment_id": "EQ-EB-01",
+    "product_id": null,
+    "onset_time": "2026-04-09 09:52",
+    "sensor": "gas_flow",
+    "distractor_drift": "EQ-PV-02-C2"
+   },
+   "stats": {
+    "affected_wafers_in_window": 145,
+    "mean_penalty": 8.92,
+    "slice_t": -19.0,
+    "drop_t": -7.2,
+    "affected_lots_in_window": 0,
+    "n_wafers": 2688
+   },
+   "db_hash": "8f11f8071f97ca6f"
+  },
+  {
+   "case_id": "test-062",
+   "seed": 5061,
+   "kind": "recipe_change",
+   "attempt": 0,
+   "request": "Today is 2026-04-27. Check whether the yield of wafers tested in the last 14 days (2026-04-13 to 2026-04-26) dropped compared with the earlier period. If it did, investigate the likely causes and report them.",
+   "window_start": "2026-04-13 00:00",
+   "window_end": "2026-04-27 00:00",
+   "truth": {
+    "kind": "recipe_change",
+    "cause_type": "recipe",
+    "target_id": "RCP-PV-P2-v2",
+    "equipment_id": null,
+    "product_id": "P2",
+    "onset_time": "2026-04-09 03:08"
+   },
+   "stats": {
+    "affected_wafers_in_window": 258,
+    "mean_penalty": 5.99,
+    "slice_t": -12.4,
+    "drop_t": -5.4,
+    "affected_lots_in_window": 0,
+    "n_wafers": 2688
+   },
+   "db_hash": "57625d51067d0354"
+  },
+  {
+   "case_id": "test-063",
+   "seed": 5062,
+   "kind": "maintenance_offset",
+   "attempt": 1,
+   "request": "Today is 2026-04-27. Check whether the yield of wafers tested in the last 14 days (2026-04-13 to 2026-04-26) dropped compared with the earlier period. If it did, investigate the likely causes and report them.",
+   "window_start": "2026-04-13 00:00",
+   "window_end": "2026-04-27 00:00",
+   "truth": {
+    "kind": "maintenance_offset",
+    "cause_type": "maintenance",
+    "target_id": "MT-0044",
+    "equipment_id": "EQ-LB-03",
+    "product_id": null,
+    "onset_time": "2026-04-14 01:54",
+    "sensor": "dose"
+   },
+   "stats": {
+    "affected_wafers_in_window": 174,
+    "mean_penalty": 3.16,
+    "slice_t": -8.5,
+    "drop_t": -3.4,
+    "affected_lots_in_window": 0,
+    "n_wafers": 2688
+   },
+   "db_hash": "217656ec1a494466"
+  },
+  {
+   "case_id": "test-064",
+   "seed": 5063,
+   "kind": "product_equipment",
+   "attempt": 0,
+   "request": "Today is 2026-04-27. Check whether the yield of wafers tested in the last 14 days (2026-04-13 to 2026-04-26) dropped compared with the earlier period. If it did, investigate the likely causes and report them.",
+   "window_start": "2026-04-13 00:00",
+   "window_end": "2026-04-27 00:00",
+   "truth": {
+    "kind": "product_equipment",
+    "cause_type": "equipment",
+    "target_id": "EQ-LB-01",
+    "equipment_id": "EQ-LB-01",
+    "product_id": "P2",
+    "onset_time": "2026-04-11 18:19"
+   },
+   "stats": {
+    "affected_wafers_in_window": 120,
+    "mean_penalty": 4.35,
+    "slice_t": -6.4,
+    "drop_t": -3.7,
+    "affected_lots_in_window": 0,
+    "n_wafers": 2688
+   },
+   "db_hash": "701111f0dd70b75f"
+  },
+  {
+   "case_id": "test-065",
+   "seed": 5064,
+   "kind": "sensor_only",
+   "attempt": 0,
+   "request": "Today is 2026-04-27. Check whether the yield of wafers tested in the last 14 days (2026-04-13 to 2026-04-26) dropped compared with the earlier period. If it did, investigate the likely causes and report them.",
+   "window_start": "2026-04-13 00:00",
+   "window_end": "2026-04-27 00:00",
+   "truth": {
+    "kind": "sensor_only",
+    "cause_type": "none",
+    "target_id": null,
+    "equipment_id": null,
+    "product_id": null,
+    "onset_time": "2026-04-11 08:44",
+    "trap_chamber": "EQ-IM-01-C1",
+    "sensor": "beam_current"
+   },
+   "stats": {
+    "affected_wafers_in_window": 0,
+    "mean_penalty": 0.0,
+    "slice_t": null,
+    "drop_t": -1.1,
+    "affected_lots_in_window": 0,
+    "n_wafers": 2688
+   },
+   "db_hash": "4e09e3ca84e3694f"
+  },
+  {
+   "case_id": "test-066",
+   "seed": 5065,
+   "kind": "unexplained",
+   "attempt": 0,
+   "request": "Today is 2026-04-27. Check whether the yield of wafers tested in the last 14 days (2026-04-13 to 2026-04-26) dropped compared with the earlier period. If it did, investigate the likely causes and report them.",
+   "window_start": "2026-04-13 00:00",
+   "window_end": "2026-04-27 00:00",
+   "truth": {
+    "kind": "unexplained",
+    "cause_type": "unknown",
+    "target_id": null,
+    "equipment_id": null,
+    "product_id": null,
+    "onset_time": "2026-04-12 14:48"
+   },
+   "stats": {
+    "affected_wafers_in_window": 234,
+    "mean_penalty": 4.0,
+    "slice_t": -10.1,
+    "drop_t": -4.9,
+    "affected_lots_in_window": 39,
+    "n_wafers": 2688
+   },
+   "db_hash": "a019a48d19e88770"
+  },
+  {
+   "case_id": "test-067",
+   "seed": 5066,
+   "kind": "chamber_drift",
+   "attempt": 0,
+   "request": "Today is 2026-04-27. Check whether the yield of wafers tested in the last 14 days (2026-04-13 to 2026-04-26) dropped compared with the earlier period. If it did, investigate the likely causes and report them.",
+   "window_start": "2026-04-13 00:00",
+   "window_end": "2026-04-27 00:00",
+   "truth": {
+    "kind": "chamber_drift",
+    "cause_type": "chamber",
+    "target_id": "EQ-EA-03-C1",
+    "equipment_id": "EQ-EA-03",
+    "product_id": null,
+    "onset_time": "2026-04-12 14:05",
+    "sensor": "rf_power",
+    "distractor_drift": "EQ-CM-01-C2"
+   },
+   "stats": {
+    "affected_wafers_in_window": 91,
+    "mean_penalty": 7.16,
+    "slice_t": -9.9,
+    "drop_t": -3.1,
+    "affected_lots_in_window": 0,
+    "n_wafers": 2688
+   },
+   "db_hash": "dfdf0e4922ad8004"
+  },
+  {
+   "case_id": "test-068",
+   "seed": 5067,
+   "kind": "recipe_change",
+   "attempt": 0,
+   "request": "Today is 2026-04-27. Check whether the yield of wafers tested in the last 14 days (2026-04-13 to 2026-04-26) dropped compared with the earlier period. If it did, investigate the likely causes and report them.",
+   "window_start": "2026-04-13 00:00",
+   "window_end": "2026-04-27 00:00",
+   "truth": {
+    "kind": "recipe_change",
+    "cause_type": "recipe",
+    "target_id": "RCP-LB-P2-v2",
+    "equipment_id": null,
+    "product_id": "P2",
+    "onset_time": "2026-04-07 02:32"
+   },
+   "stats": {
+    "affected_wafers_in_window": 276,
+    "mean_penalty": 4.99,
+    "slice_t": -9.8,
+    "drop_t": -5.6,
+    "affected_lots_in_window": 0,
+    "n_wafers": 2688
+   },
+   "db_hash": "544a731b15e8a8ef"
+  },
+  {
+   "case_id": "test-069",
+   "seed": 5068,
+   "kind": "maintenance_offset",
+   "attempt": 0,
+   "request": "Today is 2026-04-27. Check whether the yield of wafers tested in the last 14 days (2026-04-13 to 2026-04-26) dropped compared with the earlier period. If it did, investigate the likely causes and report them.",
+   "window_start": "2026-04-13 00:00",
+   "window_end": "2026-04-27 00:00",
+   "truth": {
+    "kind": "maintenance_offset",
+    "cause_type": "maintenance",
+    "target_id": "MT-0040",
+    "equipment_id": "EQ-PV-01",
+    "product_id": null,
+    "onset_time": "2026-04-11 01:58",
+    "sensor": "dc_power"
+   },
+   "stats": {
+    "affected_wafers_in_window": 270,
+    "mean_penalty": 3.77,
+    "slice_t": -9.5,
+    "drop_t": -4.6,
+    "affected_lots_in_window": 0,
+    "n_wafers": 2688
+   },
+   "db_hash": "443f6ce69db10c47"
+  },
+  {
+   "case_id": "test-070",
+   "seed": 5069,
+   "kind": "product_equipment",
+   "attempt": 0,
+   "request": "Today is 2026-04-27. Check whether the yield of wafers tested in the last 14 days (2026-04-13 to 2026-04-26) dropped compared with the earlier period. If it did, investigate the likely causes and report them.",
+   "window_start": "2026-04-13 00:00",
+   "window_end": "2026-04-27 00:00",
+   "truth": {
+    "kind": "product_equipment",
+    "cause_type": "equipment",
+    "target_id": "EQ-CV-01",
+    "equipment_id": "EQ-CV-01",
+    "product_id": "P3",
+    "onset_time": "2026-04-08 16:06",
+    "distractor_drift": "EQ-EB-03-C1"
+   },
+   "stats": {
+    "affected_wafers_in_window": 66,
+    "mean_penalty": 7.26,
+    "slice_t": -8.4,
+    "drop_t": -4.1,
+    "affected_lots_in_window": 0,
+    "n_wafers": 2688
+   },
+   "db_hash": "7dc042212ef11c83"
+  },
+  {
+   "case_id": "test-071",
+   "seed": 5070,
+   "kind": "sensor_only",
+   "attempt": 0,
+   "request": "Today is 2026-04-27. Check whether the yield of wafers tested in the last 14 days (2026-04-13 to 2026-04-26) dropped compared with the earlier period. If it did, investigate the likely causes and report them.",
+   "window_start": "2026-04-13 00:00",
+   "window_end": "2026-04-27 00:00",
+   "truth": {
+    "kind": "sensor_only",
+    "cause_type": "none",
+    "target_id": null,
+    "equipment_id": null,
+    "product_id": null,
+    "onset_time": "2026-04-15 21:28",
+    "trap_chamber": "EQ-PV-01-C2",
+    "sensor": "dc_power",
+    "distractor_drift": "EQ-PV-03-C1"
+   },
+   "stats": {
+    "affected_wafers_in_window": 0,
+    "mean_penalty": 0.0,
+    "slice_t": null,
+    "drop_t": 0.6,
+    "affected_lots_in_window": 0,
+    "n_wafers": 2688
+   },
+   "db_hash": "37b293fa87109842"
+  },
+  {
+   "case_id": "test-072",
+   "seed": 5071,
+   "kind": "unexplained",
+   "attempt": 0,
+   "request": "Today is 2026-04-27. Check whether the yield of wafers tested in the last 14 days (2026-04-13 to 2026-04-26) dropped compared with the earlier period. If it did, investigate the likely causes and report them.",
+   "window_start": "2026-04-13 00:00",
+   "window_end": "2026-04-27 00:00",
+   "truth": {
+    "kind": "unexplained",
+    "cause_type": "unknown",
+    "target_id": null,
+    "equipment_id": null,
+    "product_id": null,
+    "onset_time": "2026-04-07 01:04"
+   },
+   "stats": {
+    "affected_wafers_in_window": 324,
+    "mean_penalty": 4.35,
+    "slice_t": -10.1,
+    "drop_t": -5.3,
+    "affected_lots_in_window": 54,
+    "n_wafers": 2688
+   },
+   "db_hash": "d2d4143c7485ea48"
+  },
+  {
+   "case_id": "test-073",
+   "seed": 5072,
+   "kind": "chamber_drift",
+   "attempt": 0,
+   "request": "Today is 2026-04-27. Check whether the yield of wafers tested in the last 14 days (2026-04-13 to 2026-04-26) dropped compared with the earlier period. If it did, investigate the likely causes and report them.",
+   "window_start": "2026-04-13 00:00",
+   "window_end": "2026-04-27 00:00",
+   "truth": {
+    "kind": "chamber_drift",
+    "cause_type": "chamber",
+    "target_id": "EQ-LB-03-C1",
+    "equipment_id": "EQ-LB-03",
+    "product_id": null,
+    "onset_time": "2026-04-13 01:37",
+    "sensor": "focus"
+   },
+   "stats": {
+    "affected_wafers_in_window": 81,
+    "mean_penalty": 6.22,
+    "slice_t": -8.6,
+    "drop_t": -3.9,
+    "affected_lots_in_window": 0,
+    "n_wafers": 2688
+   },
+   "db_hash": "47115c89339fb11a"
+  },
+  {
+   "case_id": "test-074",
+   "seed": 5073,
+   "kind": "recipe_change",
+   "attempt": 0,
+   "request": "Today is 2026-04-27. Check whether the yield of wafers tested in the last 14 days (2026-04-13 to 2026-04-26) dropped compared with the earlier period. If it did, investigate the likely causes and report them.",
+   "window_start": "2026-04-13 00:00",
+   "window_end": "2026-04-27 00:00",
+   "truth": {
+    "kind": "recipe_change",
+    "cause_type": "recipe",
+    "target_id": "RCP-LA-P1-v2",
+    "equipment_id": null,
+    "product_id": "P1",
+    "onset_time": "2026-04-13 05:25",
+    "distractor_drift": "EQ-LB-03-C2"
+   },
+   "stats": {
+    "affected_wafers_in_window": 192,
+    "mean_penalty": 5.04,
+    "slice_t": -11.6,
+    "drop_t": -5.0,
+    "affected_lots_in_window": 0,
+    "n_wafers": 2688
+   },
+   "db_hash": "5ce3128f749194b1"
+  },
+  {
+   "case_id": "test-075",
+   "seed": 5074,
+   "kind": "maintenance_offset",
+   "attempt": 0,
+   "request": "Today is 2026-04-27. Check whether the yield of wafers tested in the last 14 days (2026-04-13 to 2026-04-26) dropped compared with the earlier period. If it did, investigate the likely causes and report them.",
+   "window_start": "2026-04-13 00:00",
+   "window_end": "2026-04-27 00:00",
+   "truth": {
+    "kind": "maintenance_offset",
+    "cause_type": "maintenance",
+    "target_id": "MT-0034",
+    "equipment_id": "EQ-LA-03",
+    "product_id": null,
+    "onset_time": "2026-04-07 20:33",
+    "sensor": "focus",
+    "distractor_drift": "EQ-LB-03-C2"
+   },
+   "stats": {
+    "affected_wafers_in_window": 228,
+    "mean_penalty": 5.04,
+    "slice_t": -11.7,
+    "drop_t": -5.6,
+    "affected_lots_in_window": 0,
+    "n_wafers": 2688
+   },
+   "db_hash": "fdde4e4609b33940"
+  },
+  {
+   "case_id": "test-076",
+   "seed": 5075,
+   "kind": "product_equipment",
+   "attempt": 2,
+   "request": "Today is 2026-04-27. Check whether the yield of wafers tested in the last 14 days (2026-04-13 to 2026-04-26) dropped compared with the earlier period. If it did, investigate the likely causes and report them.",
+   "window_start": "2026-04-13 00:00",
+   "window_end": "2026-04-27 00:00",
+   "truth": {
+    "kind": "product_equipment",
+    "cause_type": "equipment",
+    "target_id": "EQ-LA-03",
+    "equipment_id": "EQ-LA-03",
+    "product_id": "P2",
+    "onset_time": "2026-04-14 06:20",
+    "distractor_drift": "EQ-LA-01-C2"
+   },
+   "stats": {
+    "affected_wafers_in_window": 90,
+    "mean_penalty": 8.97,
+    "slice_t": -17.0,
+    "drop_t": -3.9,
+    "affected_lots_in_window": 0,
+    "n_wafers": 2688
+   },
+   "db_hash": "d9f20682df476d57"
+  },
+  {
+   "case_id": "test-077",
+   "seed": 5076,
+   "kind": "sensor_only",
+   "attempt": 0,
+   "request": "Today is 2026-04-27. Check whether the yield of wafers tested in the last 14 days (2026-04-13 to 2026-04-26) dropped compared with the earlier period. If it did, investigate the likely causes and report them.",
+   "window_start": "2026-04-13 00:00",
+   "window_end": "2026-04-27 00:00",
+   "truth": {
+    "kind": "sensor_only",
+    "cause_type": "none",
+    "target_id": null,
+    "equipment_id": null,
+    "product_id": null,
+    "onset_time": "2026-04-15 08:51",
+    "trap_chamber": "EQ-CM-02-C1",
+    "sensor": "slurry_flow",
+    "distractor_drift": "EQ-EB-01-C2"
+   },
+   "stats": {
+    "affected_wafers_in_window": 0,
+    "mean_penalty": 0.0,
+    "slice_t": null,
+    "drop_t": -1.0,
+    "affected_lots_in_window": 0,
+    "n_wafers": 2688
+   },
+   "db_hash": "7407bc3c97218791"
+  },
+  {
+   "case_id": "test-078",
+   "seed": 5077,
+   "kind": "unexplained",
+   "attempt": 0,
+   "request": "Today is 2026-04-27. Check whether the yield of wafers tested in the last 14 days (2026-04-13 to 2026-04-26) dropped compared with the earlier period. If it did, investigate the likely causes and report them.",
+   "window_start": "2026-04-13 00:00",
+   "window_end": "2026-04-27 00:00",
+   "truth": {
+    "kind": "unexplained",
+    "cause_type": "unknown",
+    "target_id": null,
+    "equipment_id": null,
+    "product_id": null,
+    "onset_time": "2026-04-09 22:30",
+    "distractor_drift": "EQ-CV-02-C2"
+   },
+   "stats": {
+    "affected_wafers_in_window": 324,
+    "mean_penalty": 6.99,
+    "slice_t": -13.7,
+    "drop_t": -8.1,
+    "affected_lots_in_window": 54,
+    "n_wafers": 2688
+   },
+   "db_hash": "221a901b93607488"
+  },
+  {
+   "case_id": "test-079",
+   "seed": 5078,
+   "kind": "chamber_drift",
+   "attempt": 0,
+   "request": "Today is 2026-04-27. Check whether the yield of wafers tested in the last 14 days (2026-04-13 to 2026-04-26) dropped compared with the earlier period. If it did, investigate the likely causes and report them.",
+   "window_start": "2026-04-13 00:00",
+   "window_end": "2026-04-27 00:00",
+   "truth": {
+    "kind": "chamber_drift",
+    "cause_type": "chamber",
+    "target_id": "EQ-IM-02-C2",
+    "equipment_id": "EQ-IM-02",
+    "product_id": null,
+    "onset_time": "2026-04-07 02:57",
+    "sensor": "tilt_angle"
+   },
+   "stats": {
+    "affected_wafers_in_window": 115,
+    "mean_penalty": 7.71,
+    "slice_t": -14.1,
+    "drop_t": -5.0,
+    "affected_lots_in_window": 0,
+    "n_wafers": 2688
+   },
+   "db_hash": "d1e4a69e51068c36"
+  },
+  {
+   "case_id": "test-080",
+   "seed": 5079,
+   "kind": "recipe_change",
+   "attempt": 0,
+   "request": "Today is 2026-04-27. Check whether the yield of wafers tested in the last 14 days (2026-04-13 to 2026-04-26) dropped compared with the earlier period. If it did, investigate the likely causes and report them.",
+   "window_start": "2026-04-13 00:00",
+   "window_end": "2026-04-27 00:00",
+   "truth": {
+    "kind": "recipe_change",
+    "cause_type": "recipe",
+    "target_id": "RCP-CV-P2-v2",
+    "equipment_id": null,
+    "product_id": "P2",
+    "onset_time": "2026-04-09 23:13",
+    "distractor_drift": "EQ-LA-03-C2"
+   },
+   "stats": {
+    "affected_wafers_in_window": 210,
+    "mean_penalty": 4.79,
+    "slice_t": -10.9,
+    "drop_t": -5.6,
+    "affected_lots_in_window": 0,
+    "n_wafers": 2688
+   },
+   "db_hash": "10de32b9595fb92a"
+  },
+  {
+   "case_id": "test-081",
+   "seed": 5080,
+   "kind": "maintenance_offset",
+   "attempt": 0,
+   "request": "Today is 2026-04-27. Check whether the yield of wafers tested in the last 14 days (2026-04-13 to 2026-04-26) dropped compared with the earlier period. If it did, investigate the likely causes and report them.",
+   "window_start": "2026-04-13 00:00",
+   "window_end": "2026-04-27 00:00",
+   "truth": {
+    "kind": "maintenance_offset",
+    "cause_type": "maintenance",
+    "target_id": "MT-0041",
+    "equipment_id": "EQ-EB-03",
+    "product_id": null,
+    "onset_time": "2026-04-12 22:46",
+    "sensor": "pressure",
+    "distractor_drift": "EQ-LA-03-C1"
+   },
+   "stats": {
+    "affected_wafers_in_window": 180,
+    "mean_penalty": 2.86,
+    "slice_t": -7.8,
+    "drop_t": -3.3,
+    "affected_lots_in_window": 0,
+    "n_wafers": 2688
+   },
+   "db_hash": "37681f9b8eb7ad94"
+  },
+  {
+   "case_id": "test-082",
+   "seed": 5081,
+   "kind": "product_equipment",
+   "attempt": 2,
+   "request": "Today is 2026-04-27. Check whether the yield of wafers tested in the last 14 days (2026-04-13 to 2026-04-26) dropped compared with the earlier period. If it did, investigate the likely causes and report them.",
+   "window_start": "2026-04-13 00:00",
+   "window_end": "2026-04-27 00:00",
+   "truth": {
+    "kind": "product_equipment",
+    "cause_type": "equipment",
+    "target_id": "EQ-CV-02",
+    "equipment_id": "EQ-CV-02",
+    "product_id": "P1",
+    "onset_time": "2026-04-10 09:19",
+    "distractor_drift": "EQ-IM-01-C2"
+   },
+   "stats": {
+    "affected_wafers_in_window": 126,
+    "mean_penalty": 8.14,
+    "slice_t": -16.3,
+    "drop_t": -4.8,
+    "affected_lots_in_window": 0,
+    "n_wafers": 2688
+   },
+   "db_hash": "0b2a77a687c5cb8c"
+  },
+  {
+   "case_id": "test-083",
+   "seed": 5082,
+   "kind": "sensor_only",
+   "attempt": 0,
+   "request": "Today is 2026-04-27. Check whether the yield of wafers tested in the last 14 days (2026-04-13 to 2026-04-26) dropped compared with the earlier period. If it did, investigate the likely causes and report them.",
+   "window_start": "2026-04-13 00:00",
+   "window_end": "2026-04-27 00:00",
+   "truth": {
+    "kind": "sensor_only",
+    "cause_type": "none",
+    "target_id": null,
+    "equipment_id": null,
+    "product_id": null,
+    "onset_time": "2026-04-09 05:48",
+    "trap_chamber": "EQ-IM-02-C2",
+    "sensor": "tilt_angle",
+    "distractor_drift": "EQ-PV-02-C2"
+   },
+   "stats": {
+    "affected_wafers_in_window": 0,
+    "mean_penalty": 0.0,
+    "slice_t": null,
+    "drop_t": -0.6,
+    "affected_lots_in_window": 0,
+    "n_wafers": 2688
+   },
+   "db_hash": "9a708dfc2bf9a81f"
+  },
+  {
+   "case_id": "test-084",
+   "seed": 5083,
+   "kind": "unexplained",
+   "attempt": 0,
+   "request": "Today is 2026-04-27. Check whether the yield of wafers tested in the last 14 days (2026-04-13 to 2026-04-26) dropped compared with the earlier period. If it did, investigate the likely causes and report them.",
+   "window_start": "2026-04-13 00:00",
+   "window_end": "2026-04-27 00:00",
+   "truth": {
+    "kind": "unexplained",
+    "cause_type": "unknown",
+    "target_id": null,
+    "equipment_id": null,
+    "product_id": null,
+    "onset_time": "2026-04-10 23:28"
+   },
+   "stats": {
+    "affected_wafers_in_window": 294,
+    "mean_penalty": 4.83,
+    "slice_t": -12.6,
+    "drop_t": -6.3,
+    "affected_lots_in_window": 49,
+    "n_wafers": 2688
+   },
+   "db_hash": "9d90fcf021633a45"
+  },
+  {
+   "case_id": "test-085",
+   "seed": 5084,
+   "kind": "chamber_drift",
+   "attempt": 0,
+   "request": "Today is 2026-04-27. Check whether the yield of wafers tested in the last 14 days (2026-04-13 to 2026-04-26) dropped compared with the earlier period. If it did, investigate the likely causes and report them.",
+   "window_start": "2026-04-13 00:00",
+   "window_end": "2026-04-27 00:00",
+   "truth": {
+    "kind": "chamber_drift",
+    "cause_type": "chamber",
+    "target_id": "EQ-PV-03-C2",
+    "equipment_id": "EQ-PV-03",
+    "product_id": null,
+    "onset_time": "2026-04-15 00:51",
+    "sensor": "pressure"
+   },
+   "stats": {
+    "affected_wafers_in_window": 78,
+    "mean_penalty": 6.99,
+    "slice_t": -13.4,
+    "drop_t": -4.6,
+    "affected_lots_in_window": 0,
+    "n_wafers": 2688
+   },
+   "db_hash": "5dcb170f271ff1d9"
+  },
+  {
+   "case_id": "test-086",
+   "seed": 5085,
+   "kind": "recipe_change",
+   "attempt": 0,
+   "request": "Today is 2026-04-27. Check whether the yield of wafers tested in the last 14 days (2026-04-13 to 2026-04-26) dropped compared with the earlier period. If it did, investigate the likely causes and report them.",
+   "window_start": "2026-04-13 00:00",
+   "window_end": "2026-04-27 00:00",
+   "truth": {
+    "kind": "recipe_change",
+    "cause_type": "recipe",
+    "target_id": "RCP-IM-P1-v2",
+    "equipment_id": null,
+    "product_id": "P1",
+    "onset_time": "2026-04-07 13:31",
+    "distractor_drift": "EQ-CM-02-C1"
+   },
+   "stats": {
+    "affected_wafers_in_window": 366,
+    "mean_penalty": 5.42,
+    "slice_t": -12.9,
+    "drop_t": -6.8,
+    "affected_lots_in_window": 0,
+    "n_wafers": 2688
+   },
+   "db_hash": "419d54923c3d1379"
+  },
+  {
+   "case_id": "test-087",
+   "seed": 5086,
+   "kind": "maintenance_offset",
+   "attempt": 0,
+   "request": "Today is 2026-04-27. Check whether the yield of wafers tested in the last 14 days (2026-04-13 to 2026-04-26) dropped compared with the earlier period. If it did, investigate the likely causes and report them.",
+   "window_start": "2026-04-13 00:00",
+   "window_end": "2026-04-27 00:00",
+   "truth": {
+    "kind": "maintenance_offset",
+    "cause_type": "maintenance",
+    "target_id": "MT-0037",
+    "equipment_id": "EQ-PV-02",
+    "product_id": null,
+    "onset_time": "2026-04-09 03:37",
+    "sensor": "dc_power"
+   },
+   "stats": {
+    "affected_wafers_in_window": 174,
+    "mean_penalty": 4.27,
+    "slice_t": -13.0,
+    "drop_t": -4.9,
+    "affected_lots_in_window": 0,
+    "n_wafers": 2688
+   },
+   "db_hash": "5b103bc520fb9765"
+  },
+  {
+   "case_id": "test-088",
+   "seed": 5087,
+   "kind": "product_equipment",
+   "attempt": 1,
+   "request": "Today is 2026-04-27. Check whether the yield of wafers tested in the last 14 days (2026-04-13 to 2026-04-26) dropped compared with the earlier period. If it did, investigate the likely causes and report them.",
+   "window_start": "2026-04-13 00:00",
+   "window_end": "2026-04-27 00:00",
+   "truth": {
+    "kind": "product_equipment",
+    "cause_type": "equipment",
+    "target_id": "EQ-PV-02",
+    "equipment_id": "EQ-PV-02",
+    "product_id": "P2",
+    "onset_time": "2026-04-08 05:42",
+    "distractor_drift": "EQ-EB-03-C1"
+   },
+   "stats": {
+    "affected_wafers_in_window": 102,
+    "mean_penalty": 9.59,
+    "slice_t": -18.4,
+    "drop_t": -3.9,
+    "affected_lots_in_window": 0,
+    "n_wafers": 2688
+   },
+   "db_hash": "5d0fa3adbfdb7cc2"
+  },
+  {
+   "case_id": "test-089",
+   "seed": 5088,
+   "kind": "sensor_only",
+   "attempt": 0,
+   "request": "Today is 2026-04-27. Check whether the yield of wafers tested in the last 14 days (2026-04-13 to 2026-04-26) dropped compared with the earlier period. If it did, investigate the likely causes and report them.",
+   "window_start": "2026-04-13 00:00",
+   "window_end": "2026-04-27 00:00",
+   "truth": {
+    "kind": "sensor_only",
+    "cause_type": "none",
+    "target_id": null,
+    "equipment_id": null,
+    "product_id": null,
+    "onset_time": "2026-04-15 23:29",
+    "trap_chamber": "EQ-EA-03-C1",
+    "sensor": "rf_power"
+   },
+   "stats": {
+    "affected_wafers_in_window": 0,
+    "mean_penalty": 0.0,
+    "slice_t": null,
+    "drop_t": 1.7,
+    "affected_lots_in_window": 0,
+    "n_wafers": 2688
+   },
+   "db_hash": "ad57d34defd23d1f"
+  },
+  {
+   "case_id": "test-090",
+   "seed": 5089,
+   "kind": "unexplained",
+   "attempt": 0,
+   "request": "Today is 2026-04-27. Check whether the yield of wafers tested in the last 14 days (2026-04-13 to 2026-04-26) dropped compared with the earlier period. If it did, investigate the likely causes and report them.",
+   "window_start": "2026-04-13 00:00",
+   "window_end": "2026-04-27 00:00",
+   "truth": {
+    "kind": "unexplained",
+    "cause_type": "unknown",
+    "target_id": null,
+    "equipment_id": null,
+    "product_id": null,
+    "onset_time": "2026-04-05 19:38"
+   },
+   "stats": {
+    "affected_wafers_in_window": 216,
+    "mean_penalty": 4.49,
+    "slice_t": -10.5,
+    "drop_t": -3.5,
+    "affected_lots_in_window": 36,
+    "n_wafers": 2688
+   },
+   "db_hash": "7016baca6b1800cd"
+  },
+  {
+   "case_id": "test-091",
+   "seed": 5090,
+   "kind": "chamber_drift",
+   "attempt": 0,
+   "request": "Today is 2026-04-27. Check whether the yield of wafers tested in the last 14 days (2026-04-13 to 2026-04-26) dropped compared with the earlier period. If it did, investigate the likely causes and report them.",
+   "window_start": "2026-04-13 00:00",
+   "window_end": "2026-04-27 00:00",
+   "truth": {
+    "kind": "chamber_drift",
+    "cause_type": "chamber",
+    "target_id": "EQ-CV-01-C2",
+    "equipment_id": "EQ-CV-01",
+    "product_id": null,
+    "onset_time": "2026-04-08 19:39",
+    "sensor": "temperature"
+   },
+   "stats": {
+    "affected_wafers_in_window": 94,
+    "mean_penalty": 5.5,
+    "slice_t": -11.6,
+    "drop_t": -3.8,
+    "affected_lots_in_window": 0,
+    "n_wafers": 2688
+   },
+   "db_hash": "c2743de33c92224f"
+  },
+  {
+   "case_id": "test-092",
+   "seed": 5091,
+   "kind": "recipe_change",
+   "attempt": 3,
+   "request": "Today is 2026-04-27. Check whether the yield of wafers tested in the last 14 days (2026-04-13 to 2026-04-26) dropped compared with the earlier period. If it did, investigate the likely causes and report them.",
+   "window_start": "2026-04-13 00:00",
+   "window_end": "2026-04-27 00:00",
+   "truth": {
+    "kind": "recipe_change",
+    "cause_type": "recipe",
+    "target_id": "RCP-LB-P1-v2",
+    "equipment_id": null,
+    "product_id": "P1",
+    "onset_time": "2026-04-09 23:33",
+    "distractor_drift": "EQ-EB-02-C2"
+   },
+   "stats": {
+    "affected_wafers_in_window": 318,
+    "mean_penalty": 3.26,
+    "slice_t": -6.2,
+    "drop_t": -5.6,
+    "affected_lots_in_window": 0,
+    "n_wafers": 2688
+   },
+   "db_hash": "b533e3898ebabebc"
+  },
+  {
+   "case_id": "test-093",
+   "seed": 5092,
+   "kind": "maintenance_offset",
+   "attempt": 2,
+   "request": "Today is 2026-04-27. Check whether the yield of wafers tested in the last 14 days (2026-04-13 to 2026-04-26) dropped compared with the earlier period. If it did, investigate the likely causes and report them.",
+   "window_start": "2026-04-13 00:00",
+   "window_end": "2026-04-27 00:00",
+   "truth": {
+    "kind": "maintenance_offset",
+    "cause_type": "maintenance",
+    "target_id": "MT-0034",
+    "equipment_id": "EQ-EA-01",
+    "product_id": null,
+    "onset_time": "2026-04-11 00:52",
+    "sensor": "rf_power"
+   },
+   "stats": {
+    "affected_wafers_in_window": 222,
+    "mean_penalty": 5.94,
+    "slice_t": -13.0,
+    "drop_t": -5.3,
+    "affected_lots_in_window": 0,
+    "n_wafers": 2688
+   },
+   "db_hash": "28c38c18cf59a4e7"
+  },
+  {
+   "case_id": "test-094",
+   "seed": 5093,
+   "kind": "product_equipment",
+   "attempt": 1,
+   "request": "Today is 2026-04-27. Check whether the yield of wafers tested in the last 14 days (2026-04-13 to 2026-04-26) dropped compared with the earlier period. If it did, investigate the likely causes and report them.",
+   "window_start": "2026-04-13 00:00",
+   "window_end": "2026-04-27 00:00",
+   "truth": {
+    "kind": "product_equipment",
+    "cause_type": "equipment",
+    "target_id": "EQ-LB-03",
+    "equipment_id": "EQ-LB-03",
+    "product_id": "P2",
+    "onset_time": "2026-04-12 02:11"
+   },
+   "stats": {
+    "affected_wafers_in_window": 114,
+    "mean_penalty": 7.06,
+    "slice_t": -17.5,
+    "drop_t": -5.1,
+    "affected_lots_in_window": 0,
+    "n_wafers": 2688
+   },
+   "db_hash": "be9d26dae027fb5f"
+  },
+  {
+   "case_id": "test-095",
+   "seed": 5094,
+   "kind": "sensor_only",
+   "attempt": 0,
+   "request": "Today is 2026-04-27. Check whether the yield of wafers tested in the last 14 days (2026-04-13 to 2026-04-26) dropped compared with the earlier period. If it did, investigate the likely causes and report them.",
+   "window_start": "2026-04-13 00:00",
+   "window_end": "2026-04-27 00:00",
+   "truth": {
+    "kind": "sensor_only",
+    "cause_type": "none",
+    "target_id": null,
+    "equipment_id": null,
+    "product_id": null,
+    "onset_time": "2026-04-15 21:26",
+    "trap_chamber": "EQ-CV-02-C1",
+    "sensor": "temperature"
+   },
+   "stats": {
+    "affected_wafers_in_window": 0,
+    "mean_penalty": 0.0,
+    "slice_t": null,
+    "drop_t": 0.0,
+    "affected_lots_in_window": 0,
+    "n_wafers": 2688
+   },
+   "db_hash": "c61a96e5c6d29819"
+  },
+  {
+   "case_id": "test-096",
+   "seed": 5095,
+   "kind": "unexplained",
+   "attempt": 0,
+   "request": "Today is 2026-04-27. Check whether the yield of wafers tested in the last 14 days (2026-04-13 to 2026-04-26) dropped compared with the earlier period. If it did, investigate the likely causes and report them.",
+   "window_start": "2026-04-13 00:00",
+   "window_end": "2026-04-27 00:00",
+   "truth": {
+    "kind": "unexplained",
+    "cause_type": "unknown",
+    "target_id": null,
+    "equipment_id": null,
+    "product_id": null,
+    "onset_time": "2026-04-11 05:04",
+    "distractor_drift": "EQ-EA-03-C2"
+   },
+   "stats": {
+    "affected_wafers_in_window": 240,
+    "mean_penalty": 4.91,
+    "slice_t": -9.5,
+    "drop_t": -5.2,
+    "affected_lots_in_window": 40,
+    "n_wafers": 2688
+   },
+   "db_hash": "5435b238bf95cac4"
+  },
+  {
+   "case_id": "test-097",
+   "seed": 5096,
+   "kind": "chamber_drift",
+   "attempt": 0,
+   "request": "Today is 2026-04-27. Check whether the yield of wafers tested in the last 14 days (2026-04-13 to 2026-04-26) dropped compared with the earlier period. If it did, investigate the likely causes and report them.",
+   "window_start": "2026-04-13 00:00",
+   "window_end": "2026-04-27 00:00",
+   "truth": {
+    "kind": "chamber_drift",
+    "cause_type": "chamber",
+    "target_id": "EQ-LA-01-C2",
+    "equipment_id": "EQ-LA-01",
+    "product_id": null,
+    "onset_time": "2026-04-12 07:51",
+    "sensor": "focus"
+   },
+   "stats": {
+    "affected_wafers_in_window": 102,
+    "mean_penalty": 4.25,
+    "slice_t": -6.7,
+    "drop_t": -3.7,
+    "affected_lots_in_window": 0,
+    "n_wafers": 2688
+   },
+   "db_hash": "8b12c54a08aedf78"
+  },
+  {
+   "case_id": "test-098",
+   "seed": 5097,
+   "kind": "recipe_change",
+   "attempt": 3,
+   "request": "Today is 2026-04-27. Check whether the yield of wafers tested in the last 14 days (2026-04-13 to 2026-04-26) dropped compared with the earlier period. If it did, investigate the likely causes and report them.",
+   "window_start": "2026-04-13 00:00",
+   "window_end": "2026-04-27 00:00",
+   "truth": {
+    "kind": "recipe_change",
+    "cause_type": "recipe",
+    "target_id": "RCP-IM-P1-v2",
+    "equipment_id": null,
+    "product_id": "P1",
+    "onset_time": "2026-04-07 23:56"
+   },
+   "stats": {
+    "affected_wafers_in_window": 294,
+    "mean_penalty": 3.17,
+    "slice_t": -5.8,
+    "drop_t": -5.3,
+    "affected_lots_in_window": 0,
+    "n_wafers": 2688
+   },
+   "db_hash": "64916f6e12d772dd"
+  },
+  {
+   "case_id": "test-099",
+   "seed": 5098,
+   "kind": "maintenance_offset",
+   "attempt": 0,
+   "request": "Today is 2026-04-27. Check whether the yield of wafers tested in the last 14 days (2026-04-13 to 2026-04-26) dropped compared with the earlier period. If it did, investigate the likely causes and report them.",
+   "window_start": "2026-04-13 00:00",
+   "window_end": "2026-04-27 00:00",
+   "truth": {
+    "kind": "maintenance_offset",
+    "cause_type": "maintenance",
+    "target_id": "MT-0033",
+    "equipment_id": "EQ-CM-03",
+    "product_id": null,
+    "onset_time": "2026-04-09 06:56",
+    "sensor": "down_force"
+   },
+   "stats": {
+    "affected_wafers_in_window": 240,
+    "mean_penalty": 2.85,
+    "slice_t": -6.4,
+    "drop_t": -5.1,
+    "affected_lots_in_window": 0,
+    "n_wafers": 2688
+   },
+   "db_hash": "029b52c09f206767"
+  },
+  {
+   "case_id": "test-100",
+   "seed": 5099,
+   "kind": "product_equipment",
+   "attempt": 11,
+   "request": "Today is 2026-04-27. Check whether the yield of wafers tested in the last 14 days (2026-04-13 to 2026-04-26) dropped compared with the earlier period. If it did, investigate the likely causes and report them.",
+   "window_start": "2026-04-13 00:00",
+   "window_end": "2026-04-27 00:00",
+   "truth": {
+    "kind": "product_equipment",
+    "cause_type": "equipment",
+    "target_id": "EQ-IM-03",
+    "equipment_id": "EQ-IM-03",
+    "product_id": "P3",
+    "onset_time": "2026-04-10 15:44"
+   },
+   "stats": {
+    "affected_wafers_in_window": 60,
+    "mean_penalty": 9.92,
+    "slice_t": -15.9,
+    "drop_t": -3.5,
+    "affected_lots_in_window": 0,
+    "n_wafers": 2688
+   },
+   "db_hash": "e466d1b66490bf25"
+  },
+  {
+   "case_id": "test-101",
+   "seed": 5100,
+   "kind": "sensor_only",
+   "attempt": 0,
+   "request": "Today is 2026-04-27. Check whether the yield of wafers tested in the last 14 days (2026-04-13 to 2026-04-26) dropped compared with the earlier period. If it did, investigate the likely causes and report them.",
+   "window_start": "2026-04-13 00:00",
+   "window_end": "2026-04-27 00:00",
+   "truth": {
+    "kind": "sensor_only",
+    "cause_type": "none",
+    "target_id": null,
+    "equipment_id": null,
+    "product_id": null,
+    "onset_time": "2026-04-12 07:04",
+    "trap_chamber": "EQ-CM-03-C2",
+    "sensor": "slurry_flow",
+    "distractor_drift": "EQ-CV-03-C1"
+   },
+   "stats": {
+    "affected_wafers_in_window": 0,
+    "mean_penalty": 0.0,
+    "slice_t": null,
+    "drop_t": -0.2,
+    "affected_lots_in_window": 0,
+    "n_wafers": 2688
+   },
+   "db_hash": "ee31c344045604a6"
+  },
+  {
+   "case_id": "test-102",
+   "seed": 5101,
+   "kind": "unexplained",
+   "attempt": 0,
+   "request": "Today is 2026-04-27. Check whether the yield of wafers tested in the last 14 days (2026-04-13 to 2026-04-26) dropped compared with the earlier period. If it did, investigate the likely causes and report them.",
+   "window_start": "2026-04-13 00:00",
+   "window_end": "2026-04-27 00:00",
+   "truth": {
+    "kind": "unexplained",
+    "cause_type": "unknown",
+    "target_id": null,
+    "equipment_id": null,
+    "product_id": null,
+    "onset_time": "2026-04-05 22:11"
+   },
+   "stats": {
+    "affected_wafers_in_window": 228,
+    "mean_penalty": 3.2,
+    "slice_t": -8.2,
+    "drop_t": -4.5,
+    "affected_lots_in_window": 38,
+    "n_wafers": 2688
+   },
+   "db_hash": "f996db716e3de0f0"
+  },
+  {
+   "case_id": "test-103",
+   "seed": 5102,
+   "kind": "chamber_drift",
+   "attempt": 0,
+   "request": "Today is 2026-04-27. Check whether the yield of wafers tested in the last 14 days (2026-04-13 to 2026-04-26) dropped compared with the earlier period. If it did, investigate the likely causes and report them.",
+   "window_start": "2026-04-13 00:00",
+   "window_end": "2026-04-27 00:00",
+   "truth": {
+    "kind": "chamber_drift",
+    "cause_type": "chamber",
+    "target_id": "EQ-CV-03-C2",
+    "equipment_id": "EQ-CV-03",
+    "product_id": null,
+    "onset_time": "2026-04-13 02:53",
+    "sensor": "pressure",
+    "distractor_drift": "EQ-EB-01-C1"
+   },
+   "stats": {
+    "affected_wafers_in_window": 91,
+    "mean_penalty": 7.79,
+    "slice_t": -12.0,
+    "drop_t": -4.0,
+    "affected_lots_in_window": 0,
+    "n_wafers": 2688
+   },
+   "db_hash": "3b6711f9aece10d1"
+  },
+  {
+   "case_id": "test-104",
+   "seed": 5103,
+   "kind": "recipe_change",
+   "attempt": 1,
+   "request": "Today is 2026-04-27. Check whether the yield of wafers tested in the last 14 days (2026-04-13 to 2026-04-26) dropped compared with the earlier period. If it did, investigate the likely causes and report them.",
+   "window_start": "2026-04-13 00:00",
+   "window_end": "2026-04-27 00:00",
+   "truth": {
+    "kind": "recipe_change",
+    "cause_type": "recipe",
+    "target_id": "RCP-LB-P1-v2",
+    "equipment_id": null,
+    "product_id": "P1",
+    "onset_time": "2026-04-11 07:00",
+    "distractor_drift": "EQ-EA-03-C2"
+   },
+   "stats": {
+    "affected_wafers_in_window": 312,
+    "mean_penalty": 4.43,
+    "slice_t": -12.1,
+    "drop_t": -5.4,
+    "affected_lots_in_window": 0,
+    "n_wafers": 2688
+   },
+   "db_hash": "967b5165a520b887"
+  },
+  {
+   "case_id": "test-105",
+   "seed": 5104,
+   "kind": "maintenance_offset",
+   "attempt": 0,
+   "request": "Today is 2026-04-27. Check whether the yield of wafers tested in the last 14 days (2026-04-13 to 2026-04-26) dropped compared with the earlier period. If it did, investigate the likely causes and report them.",
+   "window_start": "2026-04-13 00:00",
+   "window_end": "2026-04-27 00:00",
+   "truth": {
+    "kind": "maintenance_offset",
+    "cause_type": "maintenance",
+    "target_id": "MT-0036",
+    "equipment_id": "EQ-EB-02",
+    "product_id": null,
+    "onset_time": "2026-04-09 23:48",
+    "sensor": "pressure",
+    "distractor_drift": "EQ-EB-03-C1"
+   },
+   "stats": {
+    "affected_wafers_in_window": 252,
+    "mean_penalty": 2.09,
+    "slice_t": -6.1,
+    "drop_t": -3.0,
+    "affected_lots_in_window": 0,
+    "n_wafers": 2688
+   },
+   "db_hash": "ac9042de649a83d3"
+  },
+  {
+   "case_id": "test-106",
+   "seed": 5105,
+   "kind": "product_equipment",
+   "attempt": 0,
+   "request": "Today is 2026-04-27. Check whether the yield of wafers tested in the last 14 days (2026-04-13 to 2026-04-26) dropped compared with the earlier period. If it did, investigate the likely causes and report them.",
+   "window_start": "2026-04-13 00:00",
+   "window_end": "2026-04-27 00:00",
+   "truth": {
+    "kind": "product_equipment",
+    "cause_type": "equipment",
+    "target_id": "EQ-CM-02",
+    "equipment_id": "EQ-CM-02",
+    "product_id": "P1",
+    "onset_time": "2026-04-12 04:34"
+   },
+   "stats": {
+    "affected_wafers_in_window": 84,
+    "mean_penalty": 5.93,
+    "slice_t": -14.2,
+    "drop_t": -4.4,
+    "affected_lots_in_window": 0,
+    "n_wafers": 2688
+   },
+   "db_hash": "c964bc142949a656"
+  },
+  {
+   "case_id": "test-107",
+   "seed": 5106,
+   "kind": "sensor_only",
+   "attempt": 1,
+   "request": "Today is 2026-04-27. Check whether the yield of wafers tested in the last 14 days (2026-04-13 to 2026-04-26) dropped compared with the earlier period. If it did, investigate the likely causes and report them.",
+   "window_start": "2026-04-13 00:00",
+   "window_end": "2026-04-27 00:00",
+   "truth": {
+    "kind": "sensor_only",
+    "cause_type": "none",
+    "target_id": null,
+    "equipment_id": null,
+    "product_id": null,
+    "onset_time": "2026-04-11 00:48",
+    "trap_chamber": "EQ-EB-03-C1",
+    "sensor": "pressure"
+   },
+   "stats": {
+    "affected_wafers_in_window": 0,
+    "mean_penalty": 0.0,
+    "slice_t": null,
+    "drop_t": 1.7,
+    "affected_lots_in_window": 0,
+    "n_wafers": 2688
+   },
+   "db_hash": "9453320259df3c81"
+  },
+  {
+   "case_id": "test-108",
+   "seed": 5107,
+   "kind": "unexplained",
+   "attempt": 0,
+   "request": "Today is 2026-04-27. Check whether the yield of wafers tested in the last 14 days (2026-04-13 to 2026-04-26) dropped compared with the earlier period. If it did, investigate the likely causes and report them.",
+   "window_start": "2026-04-13 00:00",
+   "window_end": "2026-04-27 00:00",
+   "truth": {
+    "kind": "unexplained",
+    "cause_type": "unknown",
+    "target_id": null,
+    "equipment_id": null,
+    "product_id": null,
+    "onset_time": "2026-04-05 17:33",
+    "distractor_drift": "EQ-PV-03-C2"
+   },
+   "stats": {
+    "affected_wafers_in_window": 234,
+    "mean_penalty": 4.17,
+    "slice_t": -9.9,
+    "drop_t": -3.9,
+    "affected_lots_in_window": 39,
+    "n_wafers": 2688
+   },
+   "db_hash": "0bff76b235595278"
+  },
+  {
+   "case_id": "test-109",
+   "seed": 5108,
+   "kind": "chamber_drift",
+   "attempt": 0,
+   "request": "Today is 2026-04-27. Check whether the yield of wafers tested in the last 14 days (2026-04-13 to 2026-04-26) dropped compared with the earlier period. If it did, investigate the likely causes and report them.",
+   "window_start": "2026-04-13 00:00",
+   "window_end": "2026-04-27 00:00",
+   "truth": {
+    "kind": "chamber_drift",
+    "cause_type": "chamber",
+    "target_id": "EQ-CM-03-C1",
+    "equipment_id": "EQ-CM-03",
+    "product_id": null,
+    "onset_time": "2026-04-07 15:26",
+    "sensor": "slurry_flow",
+    "distractor_drift": "EQ-LA-02-C1"
+   },
+   "stats": {
+    "affected_wafers_in_window": 143,
+    "mean_penalty": 6.24,
+    "slice_t": -13.5,
+    "drop_t": -5.5,
+    "affected_lots_in_window": 0,
+    "n_wafers": 2688
+   },
+   "db_hash": "6b5b0b800e09a4ce"
+  },
+  {
+   "case_id": "test-110",
+   "seed": 5109,
+   "kind": "recipe_change",
+   "attempt": 4,
+   "request": "Today is 2026-04-27. Check whether the yield of wafers tested in the last 14 days (2026-04-13 to 2026-04-26) dropped compared with the earlier period. If it did, investigate the likely causes and report them.",
+   "window_start": "2026-04-13 00:00",
+   "window_end": "2026-04-27 00:00",
+   "truth": {
+    "kind": "recipe_change",
+    "cause_type": "recipe",
+    "target_id": "RCP-CV-P1-v2",
+    "equipment_id": null,
+    "product_id": "P1",
+    "onset_time": "2026-04-13 00:54",
+    "distractor_drift": "EQ-PV-02-C1"
+   },
+   "stats": {
+    "affected_wafers_in_window": 270,
+    "mean_penalty": 5.27,
+    "slice_t": -11.4,
+    "drop_t": -6.7,
+    "affected_lots_in_window": 0,
+    "n_wafers": 2688
+   },
+   "db_hash": "a8817e2530d541c5"
+  },
+  {
+   "case_id": "test-111",
+   "seed": 5110,
+   "kind": "maintenance_offset",
+   "attempt": 0,
+   "request": "Today is 2026-04-27. Check whether the yield of wafers tested in the last 14 days (2026-04-13 to 2026-04-26) dropped compared with the earlier period. If it did, investigate the likely causes and report them.",
+   "window_start": "2026-04-13 00:00",
+   "window_end": "2026-04-27 00:00",
+   "truth": {
+    "kind": "maintenance_offset",
+    "cause_type": "maintenance",
+    "target_id": "MT-0040",
+    "equipment_id": "EQ-EB-01",
+    "product_id": null,
+    "onset_time": "2026-04-15 02:04",
+    "sensor": "pressure"
+   },
+   "stats": {
+    "affected_wafers_in_window": 198,
+    "mean_penalty": 3.78,
+    "slice_t": -5.8,
+    "drop_t": -4.3,
+    "affected_lots_in_window": 0,
+    "n_wafers": 2688
+   },
+   "db_hash": "f1cac7a4b4e183e9"
+  },
+  {
+   "case_id": "test-112",
+   "seed": 5111,
+   "kind": "product_equipment",
+   "attempt": 4,
+   "request": "Today is 2026-04-27. Check whether the yield of wafers tested in the last 14 days (2026-04-13 to 2026-04-26) dropped compared with the earlier period. If it did, investigate the likely causes and report them.",
+   "window_start": "2026-04-13 00:00",
+   "window_end": "2026-04-27 00:00",
+   "truth": {
+    "kind": "product_equipment",
+    "cause_type": "equipment",
+    "target_id": "EQ-EA-03",
+    "equipment_id": "EQ-EA-03",
+    "product_id": "P1",
+    "onset_time": "2026-04-12 16:31"
+   },
+   "stats": {
+    "affected_wafers_in_window": 66,
+    "mean_penalty": 7.63,
+    "slice_t": -12.9,
+    "drop_t": -3.3,
+    "affected_lots_in_window": 0,
+    "n_wafers": 2688
+   },
+   "db_hash": "726cf3216b86d850"
+  },
+  {
+   "case_id": "test-113",
+   "seed": 5112,
+   "kind": "sensor_only",
+   "attempt": 0,
+   "request": "Today is 2026-04-27. Check whether the yield of wafers tested in the last 14 days (2026-04-13 to 2026-04-26) dropped compared with the earlier period. If it did, investigate the likely causes and report them.",
+   "window_start": "2026-04-13 00:00",
+   "window_end": "2026-04-27 00:00",
+   "truth": {
+    "kind": "sensor_only",
+    "cause_type": "none",
+    "target_id": null,
+    "equipment_id": null,
+    "product_id": null,
+    "onset_time": "2026-04-10 09:22",
+    "trap_chamber": "EQ-EA-03-C1",
+    "sensor": "pressure",
+    "distractor_drift": "EQ-LA-01-C2"
+   },
+   "stats": {
+    "affected_wafers_in_window": 0,
+    "mean_penalty": 0.0,
+    "slice_t": null,
+    "drop_t": 0.0,
+    "affected_lots_in_window": 0,
+    "n_wafers": 2688
+   },
+   "db_hash": "4397323535280b05"
+  },
+  {
+   "case_id": "test-114",
+   "seed": 5113,
+   "kind": "unexplained",
+   "attempt": 0,
+   "request": "Today is 2026-04-27. Check whether the yield of wafers tested in the last 14 days (2026-04-13 to 2026-04-26) dropped compared with the earlier period. If it did, investigate the likely causes and report them.",
+   "window_start": "2026-04-13 00:00",
+   "window_end": "2026-04-27 00:00",
+   "truth": {
+    "kind": "unexplained",
+    "cause_type": "unknown",
+    "target_id": null,
+    "equipment_id": null,
+    "product_id": null,
+    "onset_time": "2026-04-11 11:02"
+   },
+   "stats": {
+    "affected_wafers_in_window": 276,
+    "mean_penalty": 5.25,
+    "slice_t": -12.1,
+    "drop_t": -6.4,
+    "affected_lots_in_window": 46,
+    "n_wafers": 2688
+   },
+   "db_hash": "d3cd75ce06e8f802"
+  },
+  {
+   "case_id": "test-115",
+   "seed": 5114,
+   "kind": "chamber_drift",
+   "attempt": 0,
+   "request": "Today is 2026-04-27. Check whether the yield of wafers tested in the last 14 days (2026-04-13 to 2026-04-26) dropped compared with the earlier period. If it did, investigate the likely causes and report them.",
+   "window_start": "2026-04-13 00:00",
+   "window_end": "2026-04-27 00:00",
+   "truth": {
+    "kind": "chamber_drift",
+    "cause_type": "chamber",
+    "target_id": "EQ-EA-03-C1",
+    "equipment_id": "EQ-EA-03",
+    "product_id": null,
+    "onset_time": "2026-04-10 22:09",
+    "sensor": "gas_flow"
+   },
+   "stats": {
+    "affected_wafers_in_window": 78,
+    "mean_penalty": 7.96,
+    "slice_t": -10.4,
+    "drop_t": -3.7,
+    "affected_lots_in_window": 0,
+    "n_wafers": 2688
+   },
+   "db_hash": "d9b7c8b1c0bf1181"
+  },
+  {
+   "case_id": "test-116",
+   "seed": 5115,
+   "kind": "recipe_change",
+   "attempt": 0,
+   "request": "Today is 2026-04-27. Check whether the yield of wafers tested in the last 14 days (2026-04-13 to 2026-04-26) dropped compared with the earlier period. If it did, investigate the likely causes and report them.",
+   "window_start": "2026-04-13 00:00",
+   "window_end": "2026-04-27 00:00",
+   "truth": {
+    "kind": "recipe_change",
+    "cause_type": "recipe",
+    "target_id": "RCP-CM-P1-v2",
+    "equipment_id": null,
+    "product_id": "P1",
+    "onset_time": "2026-04-11 21:59"
+   },
+   "stats": {
+    "affected_wafers_in_window": 264,
+    "mean_penalty": 4.58,
+    "slice_t": -9.9,
+    "drop_t": -5.1,
+    "affected_lots_in_window": 0,
+    "n_wafers": 2688
+   },
+   "db_hash": "5b5e3a8d1782c981"
+  },
+  {
+   "case_id": "test-117",
+   "seed": 5116,
+   "kind": "maintenance_offset",
+   "attempt": 0,
+   "request": "Today is 2026-04-27. Check whether the yield of wafers tested in the last 14 days (2026-04-13 to 2026-04-26) dropped compared with the earlier period. If it did, investigate the likely causes and report them.",
+   "window_start": "2026-04-13 00:00",
+   "window_end": "2026-04-27 00:00",
+   "truth": {
+    "kind": "maintenance_offset",
+    "cause_type": "maintenance",
+    "target_id": "MT-0041",
+    "equipment_id": "EQ-EB-02",
+    "product_id": null,
+    "onset_time": "2026-04-14 08:36",
+    "sensor": "pressure"
+   },
+   "stats": {
+    "affected_wafers_in_window": 156,
+    "mean_penalty": 5.02,
+    "slice_t": -9.7,
+    "drop_t": -3.5,
+    "affected_lots_in_window": 0,
+    "n_wafers": 2688
+   },
+   "db_hash": "e32eef1d383ee984"
+  },
+  {
+   "case_id": "test-118",
+   "seed": 5117,
+   "kind": "product_equipment",
+   "attempt": 1,
+   "request": "Today is 2026-04-27. Check whether the yield of wafers tested in the last 14 days (2026-04-13 to 2026-04-26) dropped compared with the earlier period. If it did, investigate the likely causes and report them.",
+   "window_start": "2026-04-13 00:00",
+   "window_end": "2026-04-27 00:00",
+   "truth": {
+    "kind": "product_equipment",
+    "cause_type": "equipment",
+    "target_id": "EQ-CM-01",
+    "equipment_id": "EQ-CM-01",
+    "product_id": "P2",
+    "onset_time": "2026-04-15 06:00"
+   },
+   "stats": {
+    "affected_wafers_in_window": 72,
+    "mean_penalty": 9.33,
+    "slice_t": -13.6,
+    "drop_t": -3.8,
+    "affected_lots_in_window": 0,
+    "n_wafers": 2688
+   },
+   "db_hash": "74448e11b3dae423"
+  },
+  {
+   "case_id": "test-119",
+   "seed": 5118,
+   "kind": "sensor_only",
+   "attempt": 0,
+   "request": "Today is 2026-04-27. Check whether the yield of wafers tested in the last 14 days (2026-04-13 to 2026-04-26) dropped compared with the earlier period. If it did, investigate the likely causes and report them.",
+   "window_start": "2026-04-13 00:00",
+   "window_end": "2026-04-27 00:00",
+   "truth": {
+    "kind": "sensor_only",
+    "cause_type": "none",
+    "target_id": null,
+    "equipment_id": null,
+    "product_id": null,
+    "onset_time": "2026-04-10 15:19",
+    "trap_chamber": "EQ-EA-03-C2",
+    "sensor": "rf_power"
+   },
+   "stats": {
+    "affected_wafers_in_window": 0,
+    "mean_penalty": 0.0,
+    "slice_t": null,
+    "drop_t": -1.1,
+    "affected_lots_in_window": 0,
+    "n_wafers": 2688
+   },
+   "db_hash": "e1d0546ab078adf4"
+  },
+  {
+   "case_id": "test-120",
+   "seed": 5119,
+   "kind": "unexplained",
+   "attempt": 0,
+   "request": "Today is 2026-04-27. Check whether the yield of wafers tested in the last 14 days (2026-04-13 to 2026-04-26) dropped compared with the earlier period. If it did, investigate the likely causes and report them.",
+   "window_start": "2026-04-13 00:00",
+   "window_end": "2026-04-27 00:00",
+   "truth": {
+    "kind": "unexplained",
+    "cause_type": "unknown",
+    "target_id": null,
+    "equipment_id": null,
+    "product_id": null,
+    "onset_time": "2026-04-11 00:28"
+   },
+   "stats": {
+    "affected_wafers_in_window": 366,
+    "mean_penalty": 6.88,
+    "slice_t": -16.9,
+    "drop_t": -10.1,
+    "affected_lots_in_window": 61,
+    "n_wafers": 2688
+   },
+   "db_hash": "a41fb185ead1a5ec"
+  }
+ ]
+}

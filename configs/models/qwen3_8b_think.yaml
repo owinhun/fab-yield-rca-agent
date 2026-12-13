@@ -1,0 +1,15 @@
+# Qwen3-8B (thinking 켬). 같은 서버(served-model-name qwen3_8b)에 요청하고, 결과는 results/qwen3_8b_think/ 에 따로 쌓인다.
+# 개발용 12건만 시험했다 (9건 적중, thinking을 끈 것과 차이가 보이지 않았다). 응답 앞의 <think> 블록은 클라이언트가 떼고 답을 읽는다.
+# 샘플링 값은 Qwen3 모델 카드의 thinking 모드 권장값이다 (greedy는 쓰지 말라고 되어 있다). 그래서 실행마다 결과가 조금 다르다.
+model: qwen3_8b
+base_url: http://localhost:8473/v1
+max_tokens: 4096
+temperature: 0.6
+top_p: 0.95
+# 응답이 길어서(4096) qwen3_8b.yaml 보다 훨씬 낮다 (계산은 그 파일의 설명과 같다: 24576 - 6000 - 4096 - 4096 - 1500).
+# 도구를 몇 번 못 쓰고 답하게 되므로, 이 설정으로 실험하려면 서버를 MAX_LEN=32768 로 띄우고 이 값을 16500으로 올린다.
+context_budget: 8500
+extra_body:
+  top_k: 20
+  chat_template_kwargs:
+    enable_thinking: true

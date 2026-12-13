@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fabagent"
+version = "0.1.0"
+description = "Root-cause investigation agent on synthetic semiconductor fab data, with local open-source LLMs"
+requires-python = ">=3.10"
+# 사례 생성, 기준선, 채점, 가짜 서버 점검까지는 아래 세 가지면 된다.
+dependencies = [
+    "numpy",
+    "pyyaml",
+    "openai",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+demo = ["fastapi", "uvicorn", "jinja2"]   # scripts/demo_app.py
+# 모델 서버(scripts/serve_vllm.sh)와 scripts/check_toolcall_offline.py 에 필요하다.
+serve = ["vllm==0.8.5"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
